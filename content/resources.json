@@ -1,0 +1,108 @@
+{
+  "manuals": [
+    {
+      "label": "Maintenance Manuals",
+      "url": "https://www.lgmglifts.com/support/maintenance-manual-search1.htm"
+    },
+    {
+      "label": "Operator Manuals",
+      "url": "https://www.lgmglifts.com/support/operation-manual-search1.htm"
+    },
+    {
+      "label": "Service & Repair Manuals",
+      "url": "https://www.lgmglifts.com/support/repair-manual-search1.htm"
+    },
+    {
+      "label": "Parts Manuals",
+      "url": "https://www.lgmglifts.com/support/pic-search1.htm"
+    },
+    {
+      "label": "Parts Catalogs",
+      "url": "https://www.lgmglifts.com/support/hot-search1.htm"
+    },
+    {
+      "label": "LGMG Service Bulletins",
+      "url": "https://www.lgmglifts.com/support/service-advisories.htm"
+    }
+  ],
+  "warranty": [
+    {
+      "label": "Product Warranty - MEWPs (Booms, Scissors & Verticals)",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG+NA+MEWP+NEW+PRODUCT+WARRANTY+2026-d6a4ca7d.pdf"
+    },
+    {
+      "label": "Product Warranty - Telehandlers",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG+NA+TELEHANDLER+NEW+PRODUCT+WARRANTY+2026-897abbe6.pdf"
+    },
+    {
+      "label": "Warranty Registration",
+      "url": "/warranty-registration"
+    },
+    {
+      "label": "Warranty Claim Form - U.S.",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG_US_Warranty_Claim_Form_9-21-26-53196c7d.pdf"
+    },
+    {
+      "label": "Warranty Claim Form - Canada",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG_Canada_Warranty_Claim_Form_9-21-26-c0d2af8f.pdf"
+    },
+    {
+      "label": "Warranty Claim Processing Requirements",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG+Warranty+Claim+Process+2024.pdf"
+    }
+  ],
+  "inspection": [
+    {
+      "label": "PDI Form",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG+NA-Customer-PDI-Inspection-Templates_03.11.26+%282%29.pdf"
+    },
+    {
+      "label": "Annual Inspection Form",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/Customer+LGMG+NA-MEWP-Annual-Insp-Form-03.06.26+%281%29.pdf"
+    }
+  ],
+  "survey": "https://docs.google.com/forms/d/e/1FAIpQLSdNeHbDrDqWR-LC1aghO6TYDC5PA4_C_D-l2o6iTGmp6yqhHw/viewform",
+  "brochure": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG+NA+Product+Brochure+March+2026.pdf",
+  "jobs": [
+    {
+      "role": "Construction Equipment Service Technician",
+      "location": "Krugersville, TX",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/SDLG_LGMG_Service_Technician.pdf"
+    },
+    {
+      "role": "Forklift Sales Manager",
+      "location": "Canada",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG+NA+Forklift+Sales+Manager_Canada.pdf"
+    },
+    {
+      "role": "Regional Product Support Manager",
+      "location": "Northern Midwest U.S.",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/Regional-Product-Support-Manager---Northern-Midwest-U.S.-Territory_Job-Description-.pdf"
+    },
+    {
+      "role": "Regional Product Support Manager",
+      "location": "Texas & Oklahoma",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/Regional-Product-Support-Manager---Texas-Oklahoma-Region_Job-Description.pdf"
+    },
+    {
+      "role": "Senior Market Research Analyst",
+      "location": "Los Angeles or Dallas",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG-NA-Senior-Market-Research-Analyst---Construction-Industry-OEM-Mining-Aerial-Work-Products_Job-Description.pdf"
+    },
+    {
+      "role": "MEWP Product Manager",
+      "location": "North America",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG-NA-MEWP-Product-Manager-North-America_Job-Description.pdf"
+    },
+    {
+      "role": "Telehandler Product Manager",
+      "location": "North America",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG-NA-Telehandler-Product-Manager-North-America_Job-Description.pdf"
+    },
+    {
+      "role": "Regional Sales Manager",
+      "location": "U.S. Midwest",
+      "url": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG-NA-Regional-Sales-Manager-US-Midwest-_Job-Description.pdf"
+    }
+  ]
+}

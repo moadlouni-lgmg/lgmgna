@@ -1,0 +1,80 @@
+import { Hero } from "@/components/Hero";
+import { articles } from "@/components/data";
+import { page, photo } from "@/components/paths";
+import { Title, Stories, Categories, Callout } from "@/components/Common";
+import { Icon } from "@/components/icons";
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <section className="shell equipment">
+        <Title slug="products" label="View all models">
+          Our Equipment
+        </Title>
+        <Categories />
+      </section>
+      <section className="service-band">
+        <div className="shell split">
+          <img
+            loading="lazy"
+            src={photo("service")}
+            alt="LGMG technician servicing a lift"
+          />
+          <div>
+            <div className="kicker">Parts &amp; Service</div>
+            <h2>Support for your fleet</h2>
+            <p>
+              Need a part or help with a machine? Call{" "}
+              <a href="tel:+18332885464">833-288-5464</a>. Press 1 for service
+              or 2 for parts.
+            </p>
+            {[
+              "Service & technical support",
+              "Order parts",
+              "Find manuals & bulletins",
+              "North Carolina Service Center",
+            ].map((s, i) => (
+              <a
+                key={s}
+                className="band-link"
+                href={page(
+                  [
+                    "service",
+                    "parts-order",
+                    "manuals-parts-bulletins",
+                    "service-center",
+                  ][i],
+                )}
+              >
+                {s}
+                <Icon />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="shell block">
+        <Title slug="press" label="All news">
+          Latest from LGMG
+        </Title>
+        <Stories posts={articles.slice(0, 3)} />
+      </section>
+      <section className="about-band shell split">
+        <div>
+          <div className="kicker">LGMG North America</div>
+          <h2>Built for rental</h2>
+          <p>
+            From our headquarters in The Colony, Texas, we support rental fleets
+            across the United States and Canada with aerial lifts, telehandlers
+            and local technical support.
+          </p>
+          <a className="text-link" href={page("about")}>
+            About LGMG <Icon />
+          </a>
+        </div>
+        <img loading="lazy" src={photo("team")} alt="LGMG North America team" />
+      </section>
+      <Callout />
+    </>
+  );
+}

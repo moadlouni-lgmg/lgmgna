@@ -260,3 +260,59 @@
 .legal-page dd {
   overflow-wrap: anywhere;
 }
+.local-directory {
+  margin-top: 32px;
+  padding: 20px 22px;
+  background: var(--pale);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--ink);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.local-kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.local-directory h2 {
+  font:
+    800 19px/1.3 var(--body),
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: var(--ink);
+  margin: 0;
+}
+.local-directory p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 8px 0 14px;
+  color: var(--muted);
+}
+.local-directory ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.local-directory .link-list a {
+  padding-block: 12px;
+  font-size: 15px;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  border-bottom: 0;
+}
+.local-directory .link-list small {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.local-directory .link-list li:last-child a {
+  border-bottom: 1px solid var(--rule);
+}
+@media (max-width: 600px) {
+  .local-directory {
+    padding: 16px;
+  }
+}

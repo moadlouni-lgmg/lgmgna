@@ -7,6 +7,30 @@ import { forms, contentRoutes } from "./routes.mjs";
 
 // Never use a configurable network destination for test POSTs.
 const origin = "http://127.0.0.1:8787";
+const manufacturerLinks = {
+  "manuals-parts-bulletins": [
+    [
+      "Maintenance Manuals",
+      "https://www.lgmglifts.com/support/maintenance-manual-search1.htm",
+    ],
+    [
+      "Operator Manuals",
+      "https://www.lgmglifts.com/support/operation-manual-search1.htm",
+    ],
+    [
+      "Service & Repair Manuals",
+      "https://www.lgmglifts.com/support/repair-manual-search1.htm",
+    ],
+    ["Parts Manuals", "https://www.lgmglifts.com/support/pic-search1.htm"],
+    ["Parts Catalogs", "https://www.lgmglifts.com/support/hot-search1.htm"],
+  ],
+  "service-bulletins": [
+    [
+      "Manufacturer service bulletin search",
+      "https://www.lgmglifts.com/support/service-advisories.htm",
+    ],
+  ],
+};
 const path = (s) => origin + "/" + (s ? s + "/" : "");
 const endpoint = path("api/requests");
 const cases = {
@@ -28,6 +52,7 @@ const read = async (s) => {
 };
 const inbox = await read("review-inbox");
 assert.match(inbox("h1").text(), /Test inbox/);
+assert.equal(inbox(".local-directory, a[href*='lgmglifts.com']").length, 0);
 const routes = contentRoutes(
   await (await fetch(origin + "/search.json", { redirect: "error" })).json(),
 );
@@ -41,8 +66,54 @@ for (const slug of routes) {
       $("main .demo-note").text().includes("Nothing is sent or saved"),
     false,
   );
+  const external = $("a[href]")
+    .toArray()
+    .filter((el) => new URL(el.attribs.href, path(slug)).origin !== origin);
+  if (Object.hasOwn(manufacturerLinks, slug)) {
+    const expected = manufacturerLinks[slug];
+    assert.equal($(".local-directory").length, 1, slug);
+    assert.equal($("form .local-directory").length, 0, slug);
+    assert.equal($("iframe, object, embed, [ping]").length, 0, slug);
+    assert.match($("main .demo-note").text(), /Demo only/i, slug);
+    if (slug === "service-bulletins")
+      assert.match(
+        $(".local-directory").text(),
+        /North American serial lookup.*not yet verified/i,
+        slug,
+      );
+    const dirLinks = $(".local-directory a[href]").toArray();
+    assert.equal(external.length, expected.length, slug);
+    assert.deepEqual(
+      external.map((el) => el.attribs.href),
+      dirLinks.map((el) => el.attribs.href),
+      slug,
+    );
+    assert.deepEqual(
+      dirLinks.map((el) => [
+        $(el).children("span").first().text().trim(),
+        el.attribs.href,
+      ]),
+      expected,
+      slug,
+    );
+    for (const el of dirLinks) {
+      const dest = new URL(el.attribs.href);
+      assert.equal(dest.origin, "https://www.lgmglifts.com", slug);
+      assert.equal(dest.search, "", slug);
+      assert.equal(dest.hash, "", slug);
+      assert.equal(el.attribs.target, "_blank", slug);
+      assert.equal(el.attribs.rel, "noopener noreferrer", slug);
+      assert.equal(el.attribs.referrerpolicy, "no-referrer", slug);
+    }
+  } else {
+    assert.equal($(".local-directory").length, 0, slug);
+    assert.equal(external.length, 0, slug);
+  }
 }
-console.log(routes.length, "routes on local Workers");
+console.log(
+  routes.length,
+  "routes and local-only manufacturer reference links verified on local Workers",
+);
 assert.equal(
   (await submit(cases, { Origin: "https://example.invalid" })).status,
   403,
@@ -141,6 +212,37 @@ try {
     assert.ok(await p.locator("details[open] dd").first().isVisible(), slug);
   }
   assert.deepEqual(calls, forms);
+  for (const [slug, expected] of Object.entries(manufacturerLinks)) {
+    await p.goto(path(slug));
+    if (slug === "service-bulletins") {
+      await p.locator("#serial").fill("DEMO-001");
+      await p.locator("main button[type=submit]").click();
+      await p.locator("#bulletin-result .demo-result").waitFor();
+    } else {
+      await p.locator("#type").selectOption("Operator Manuals");
+      await p.locator("#model").selectOption("H1056");
+      await p.locator("main button[type=submit]").click();
+      await p.locator("main [role=status] .demo-result").waitFor();
+    }
+    const found = await p.locator(".local-directory a").evaluateAll((els) =>
+      els.map((el) => ({
+        href: el.getAttribute("href"),
+        target: el.getAttribute("target"),
+        rel: el.getAttribute("rel"),
+        referrerPolicy: el.getAttribute("referrerpolicy"),
+      })),
+    );
+    assert.deepEqual(
+      found,
+      expected.map(([, href]) => ({
+        href,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        referrerPolicy: "no-referrer",
+      })),
+      slug,
+    );
+  }
   assert.deepEqual(errors, []);
   console.log(
     "All",

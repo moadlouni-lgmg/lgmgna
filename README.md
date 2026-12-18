@@ -73,6 +73,8 @@ Open [the local Cloudflare build](http://127.0.0.1:8787/). Pick a model, request
 
 The project uses OpenNext and Wrangler. Setup creates a table and loads the original brochure into local emulated R2. No Cloudflare sign-in or live resources are needed. The local `wrangler.jsonc` uses a local database placeholder, has no public routes and disables preview URLs. The server only accepts local test submissions. Never deploy this local configuration.
 
+In local review mode only, the manuals and service bulletin pages also display a separate manufacturer reference directory with plain external links to `lgmglifts.com` (omitted from GitHub Pages and Cloudflare staging). Those links pass no model, serial number or query and do not claim North American coverage.
+
 ## Edit content
 
 - Equipment and FAQs come from `content/models.json` and `content/families.json`. Keep the published model names, ratings and qualifiers.

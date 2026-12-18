@@ -188,6 +188,30 @@ try {
         await p.locator("#quantity").fill("1.5");
         await assertInvalid("quantity");
       }
+      if (slug === "Sales-Inquiry") {
+        await btn("Use sample data").click();
+        await p.locator("#source").fill("");
+        await assertInvalid("source");
+        await p.locator("#source").fill("   ");
+        await assertInvalid("source");
+        await p.locator("#source").fill("Trade show");
+        await p.locator("#website").fill("invalid");
+        await assertInvalid("website");
+        await p.locator("#website").fill("");
+        await p.locator("#equipment").selectOption("");
+        await p.locator("#quantity").fill("");
+        await p.locator("#timeline").selectOption("");
+        const optionalCount = requests.length;
+        await submit.click();
+        await p.locator(".demo-result").waitFor();
+        assert.equal(
+          requests.length,
+          optionalCount,
+          "Unexpected form traffic for " + slug,
+        );
+        await btn("Start again").click();
+        await btn("Use sample data").click();
+      }
       if (slug === "warranty-registration") {
         await p.locator("#signed").fill("2024-01-01");
         await assertInvalid("signed");

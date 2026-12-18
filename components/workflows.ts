@@ -89,6 +89,12 @@ const website: Field = {
   sample: "https://example.com",
   optional: true,
 };
+const source: Field = {
+  id: "source",
+  label: "How did you hear about us?",
+  sample: "Trade show",
+  wide: true,
+};
 const message = (label: string, sample: string): Field => ({
   id: "message",
   label,
@@ -121,17 +127,23 @@ export const workflows: Record<string, Workflow> = {
     confirmation: "No quote was requested or priced.",
     fields: [
       { ...equipment, optional: true },
-      quantity,
+      { ...quantity, optional: true },
       {
         id: "timeline",
         label: "When needed",
         options: ["Within 30 days", "1–3 months", "Later", "Still planning"],
         sample: "1–3 months",
+        optional: true,
       },
+      { ...name, label: "Name" },
+      email,
       ...location,
-      ...contact,
+      { ...company, label: "Company name" },
+      phone,
+      { ...website, label: "Website URL", wide: true },
+      source,
       {
-        ...message("Project details", "Pricing for a sample rental fleet."),
+        ...message("Comment or Message", "Pricing for a sample rental fleet."),
         optional: true,
       },
     ],
@@ -253,12 +265,7 @@ export const workflows: Record<string, Workflow> = {
         "What products need service?",
         "Sample fleet refurbishment inquiry.",
       ),
-      {
-        id: "source",
-        label: "How did you hear about us?",
-        sample: "Trade show",
-        wide: true,
-      },
+      source,
     ],
   },
   "warranty-registration": {

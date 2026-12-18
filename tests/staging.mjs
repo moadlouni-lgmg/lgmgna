@@ -41,7 +41,8 @@ const assets = new Set();
 const workflows = new Set();
 await each(pages, async (path) => {
   const res = await read(path);
-  const $ = load(await res.text());
+  const text = await res.text();
+  const $ = load(text);
   assert.equal($("h1").length, 1, path);
   assert.match($("meta[name=robots]").attr("content"), /noindex/, path);
   assert.match($(".demo-banner").text(), /Staging.*No live requests/, path);
@@ -50,6 +51,9 @@ await each(pages, async (path) => {
     0,
     path,
   );
+  assert.equal($(".local-directory, [href*='lgmglifts.com']").length, 0, path);
+  if (lookups.includes(path.slice(1, -1)))
+    assert.doesNotMatch(text, /lgmglifts\.com/i, path);
   if ($("main form").length) {
     workflows.add(path.slice(1, -1));
     assert.equal($("main form").attr("method"), "dialog", path);

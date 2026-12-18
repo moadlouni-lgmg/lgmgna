@@ -49,7 +49,12 @@ test("Every exported page, link, form, fragment and asset stays within the proje
   const downloads = new Set();
   const formRoutes = [];
   for (const slug of [...exported, "404.html"]) {
-    const $ = slug === "404.html" ? load(read("out/404.html")) : html(slug);
+    const raw = read(
+      slug === "404.html"
+        ? "out/404.html"
+        : "out/" + (slug ? slug + "/" : "") + "index.html",
+    );
+    const $ = load(raw);
     assert.ok($("title").text().trim(), slug);
     assert.equal($("h1").length, 1, slug);
     assert.match($("meta[name=robots]").attr("content"), /noindex/, slug);
@@ -61,6 +66,13 @@ test("Every exported page, link, form, fragment and asset stays within the proje
       0,
       slug,
     );
+    assert.equal(
+      $(".local-directory, [href*='lgmglifts.com']").length,
+      0,
+      slug,
+    );
+    if (lookups.includes(slug))
+      assert.doesNotMatch(raw, /lgmglifts\.com/i, slug);
     if ($("form").length) {
       formRoutes.push(slug);
       assert.equal($("form").length, 1, slug);

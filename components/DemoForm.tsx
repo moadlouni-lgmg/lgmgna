@@ -145,7 +145,9 @@ export function DemoForm({
       return (
         <select {...shared} value={value}>
           <option value="">
-            {f.optional ? "Help me choose a model" : "Select an option"}
+            {f.optional && f.id === "equipment"
+              ? "Help me choose a model"
+              : "Select an option"}
           </option>
           {f.options.map((option) => {
             const model =

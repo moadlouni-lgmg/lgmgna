@@ -15,6 +15,74 @@ import { Archive } from "./Archive";
 import { DemoForm } from "./DemoForm";
 import { workflows } from "./workflows";
 import { Bulletins, Manuals, ShareLink } from "./Lookups";
+const manufacturerManualLinks = [
+  {
+    label: "Maintenance Manuals",
+    href: "https://www.lgmglifts.com/support/maintenance-manual-search1.htm",
+  },
+  {
+    label: "Operator Manuals",
+    href: "https://www.lgmglifts.com/support/operation-manual-search1.htm",
+  },
+  {
+    label: "Service & Repair Manuals",
+    href: "https://www.lgmglifts.com/support/repair-manual-search1.htm",
+  },
+  {
+    label: "Parts Manuals",
+    href: "https://www.lgmglifts.com/support/pic-search1.htm",
+  },
+  {
+    label: "Parts Catalogs",
+    href: "https://www.lgmglifts.com/support/hot-search1.htm",
+  },
+] as const;
+const manufacturerBulletinLinks = [
+  {
+    label: "Manufacturer service bulletin search",
+    href: "https://www.lgmglifts.com/support/service-advisories.htm",
+  },
+] as const;
+function ManufacturerDirectory({
+  id,
+  heading,
+  note,
+  items,
+}: {
+  id: string;
+  heading: string;
+  note: string;
+  items: readonly { label: string; href: string }[];
+}) {
+  return (
+    <section className="local-directory" aria-labelledby={id}>
+      <div className="local-kicker">
+        Local review only · External manufacturer site
+      </div>
+      <h2 id={id}>{heading}</h2>
+      <p>{note}</p>
+      <ul className="link-list">
+        {items.map((item) => (
+          <li key={item.href}>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer"
+            >
+              <span>{item.label}</span>
+              <small>
+                lgmglifts.com
+                <span className="sr"> (opens external site in a new tab)</span>
+                <Icon name="external" size={16} />
+              </small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 const images: Record<string, string> = {
   about: "team",
   "why-work-with-lgmg": "expo",
@@ -329,6 +397,14 @@ export function PageContent({ slug }: { slug: string }) {
             <h1>Service bulletins</h1>
             <p>Try a serial number lookup using a sample machine.</p>
             <Bulletins />
+            {localReview && (
+              <ManufacturerDirectory
+                id="manufacturer-bulletins"
+                heading="Manufacturer service bulletin search"
+                note="Open LGMG’s global search in a new tab. Your sample serial stays here. The North American serial lookup is not yet verified."
+                items={manufacturerBulletinLinks}
+              />
+            )}
           </div>
           <div className="demo-side">
             <img src={photo("warehouse")} alt="" />
@@ -468,10 +544,24 @@ export function PageContent({ slug }: { slug: string }) {
           description="Explore the sample document search or look up a fictional serial number."
         />
         <section className="shell block resources">
-          <Manuals
-            types={links.manuals}
-            models={models.map(({ slug, code, pdf }) => ({ slug, code, pdf }))}
-          />
+          <div>
+            <Manuals
+              types={links.manuals}
+              models={models.map(({ slug, code, pdf }) => ({
+                slug,
+                code,
+                pdf,
+              }))}
+            />
+            {localReview && (
+              <ManufacturerDirectory
+                id="manufacturer-manuals"
+                heading="Manufacturer manual directory"
+                note="These links open LGMG’s global catalog in a new tab. Select your model there and check the regional edition before use."
+                items={manufacturerManualLinks}
+              />
+            )}
+          </div>
           <aside>
             <h3>Service bulletins</h3>
             <p>See how bulletins are matched to a sample machine.</p>

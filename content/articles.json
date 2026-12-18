@@ -163,7 +163,7 @@
         "links": [
           {
             "label": "click here",
-            "url": "https://www.lgmgna.com/service-center"
+            "url": "/service-center"
           }
         ]
       },
@@ -499,19 +499,11 @@
       },
       {
         "kind": "text",
-        "text": "Click here to learn more about the LGMG H1256 telehandler. Click here to view the full list of winners. Click here to learn more about Rental.",
+        "text": "Click here to learn more about the LGMG H1256 telehandler. The full winners list and Rental website are unavailable in this demo.",
         "links": [
           {
             "label": "Click here",
-            "url": "https://www.lgmgna.com/lgmg-h1256-12-000-lb-rough-terrain-telehandler"
-          },
-          {
-            "label": "Click here",
-            "url": "https://rnt.news/s9qdskwz"
-          },
-          {
-            "label": "Click here",
-            "url": "https://www.forconstructionpros.com/rental"
+            "url": "/lgmg-h1256-12-000-lb-rough-terrain-telehandler"
           }
         ]
       },
@@ -599,23 +591,13 @@
         "links": [
           {
             "label": "Click here",
-            "url": "https://www.lgmgna.com/lgmg-h1256-12-000-lb-rough-terrain-telehandler"
+            "url": "/lgmg-h1256-12-000-lb-rough-terrain-telehandler"
           }
         ]
       },
       {
         "kind": "text",
-        "text": "Click here to view the full list of winners. Click here to learn more about Equipment Today.",
-        "links": [
-          {
-            "label": "Click here",
-            "url": "https://www.forconstructionpros.com/awards/contractors-top-50/article/22967386/equipment-today-announces-2026-contractors-top-50-new-products-award-winners"
-          },
-          {
-            "label": "Click here",
-            "url": "https://www.forconstructionpros.com/equipment"
-          }
-        ]
+        "text": "The full winners list and Equipment Today website are unavailable in this demo."
       },
       {
         "kind": "heading",
@@ -847,7 +829,7 @@
         "links": [
           {
             "label": "on our service page",
-            "url": "https://www.lgmgna.com/service"
+            "url": "/service"
           }
         ]
       },
@@ -1137,7 +1119,13 @@
       },
       {
         "kind": "text",
-        "text": "*Terms and conditions apply. Subject to LGMG’s warranty policies then in effect. Please visit www.lgmgna.com/warranty for details"
+        "text": "*Terms and conditions apply. Subject to LGMG’s warranty policies then in effect. Please visit Product warranty for details",
+        "links": [
+          {
+            "label": "Product warranty",
+            "url": "/warranty"
+          }
+        ]
       },
       {
         "kind": "heading",
@@ -1247,7 +1235,13 @@
       },
       {
         "kind": "heading",
-        "text": "Please visit www.lgmgna.com/warranty for details"
+        "text": "Please visit Product warranty for details",
+        "links": [
+          {
+            "label": "Product warranty",
+            "url": "/warranty"
+          }
+        ]
       },
       {
         "kind": "heading",
@@ -1385,7 +1379,13 @@
       },
       {
         "kind": "text",
-        "text": "Please visit www.lgmgna.com/warranty for details."
+        "text": "Please visit Product warranty for details.",
+        "links": [
+          {
+            "label": "Product warranty",
+            "url": "/warranty"
+          }
+        ]
       },
       {
         "kind": "heading",
@@ -1507,10 +1507,10 @@
       },
       {
         "kind": "text",
-        "text": "*Terms and conditions apply. Subject to LGMG’s warranty policies then in effect. Please visit www.lgmgna.com/warranty for details.",
+        "text": "*Terms and conditions apply. Subject to LGMG’s warranty policies then in effect. Please visit Product warranty for details.",
         "links": [
           {
-            "label": "www.lgmgna.com/warranty",
+            "label": "Product warranty",
             "url": "/warranty"
           }
         ]
@@ -1583,15 +1583,21 @@
       },
       {
         "kind": "heading",
-        "text": "*Please visit www.lgmgna.com for full terms and conditions"
+        "text": "*See the full terms and conditions.",
+        "links": [
+          {
+            "label": "terms and conditions",
+            "url": "/terms-conditions"
+          }
+        ]
       },
       {
         "kind": "text",
-        "text": "Contact: Public Relations Contact: Morgan Hamori LGMG NA 833-288-5464 morgan.hamori@lgmgna.com (mailto:morgan.hamori@lgmgna.com) https://www.lgmgna.com",
+        "text": "For press inquiries, visit Media contact.",
         "links": [
           {
-            "label": "https://www.lgmgna.com",
-            "url": "https://www.lgmgna.com/"
+            "label": "Media contact",
+            "url": "/media-contact"
           }
         ]
       }
@@ -1671,7 +1677,13 @@
       },
       {
         "kind": "text",
-        "text": "*Please visit www.lgmgna.com for full terms and conditions."
+        "text": "*See the full terms and conditions.",
+        "links": [
+          {
+            "label": "terms and conditions",
+            "url": "/terms-conditions"
+          }
+        ]
       },
       {
         "kind": "heading",
@@ -1695,7 +1707,13 @@
       },
       {
         "kind": "heading",
-        "text": "https://www.lgmgna.com"
+        "text": "LGMG North America",
+        "links": [
+          {
+            "label": "LGMG North America",
+            "url": "/"
+          }
+        ]
       }
     ]
   },
@@ -1797,11 +1815,11 @@
       },
       {
         "kind": "text",
-        "text": "Contact: Public Relations Contact: Morgan Hamori LGMG NA 833-288-5464 morgan.hamori@lgmgna.com (mailto:morgan.hamori@lgmgna.com) https://www.lgmgna.com",
+        "text": "For press inquiries, visit Media contact.",
         "links": [
           {
-            "label": "https://www.lgmgna.com",
-            "url": "https://www.lgmgna.com/"
+            "label": "Media contact",
+            "url": "/media-contact"
           }
         ]
       }
@@ -1857,11 +1875,11 @@
       },
       {
         "kind": "text",
-        "text": "Contact: Public Relations Contact: Morgan Hamori LGMG NA 833-288-5464 morgan.hamori@lgmgna.com (mailto:morgan.hamori@lgmgna.com) https://www.lgmgna.com",
+        "text": "For press inquiries, visit Media contact.",
         "links": [
           {
-            "label": "https://www.lgmgna.com",
-            "url": "https://www.lgmgna.com/"
+            "label": "Media contact",
+            "url": "/media-contact"
           }
         ]
       }
@@ -1957,15 +1975,21 @@
       },
       {
         "kind": "heading",
-        "text": "morgan.hamori@lgmgna.com gmgna.com)"
+        "text": "For press inquiries, visit Media contact.",
+        "links": [
+          {
+            "label": "Media contact",
+            "url": "/media-contact"
+          }
+        ]
       },
       {
         "kind": "heading",
-        "text": "https://www.lgmgna.com",
+        "text": "LGMG North America",
         "links": [
           {
-            "label": "https://www.lgmgna.com",
-            "url": "https://www.lgmgna.com/"
+            "label": "LGMG North America",
+            "url": "/"
           }
         ]
       }
@@ -2017,11 +2041,11 @@
       },
       {
         "kind": "text",
-        "text": "Contact: Public Relations Contact: Morgan Hamori LGMG NA 833-288-5464 morgan.hamori@lgmgna.com (mailto:morgan.hamori@lgmgna.com) https://www.lgmgna.com",
+        "text": "For press inquiries, visit Media contact.",
         "links": [
           {
-            "label": "https://www.lgmgna.com",
-            "url": "https://www.lgmgna.com/"
+            "label": "Media contact",
+            "url": "/media-contact"
           }
         ]
       }
@@ -2081,11 +2105,11 @@
       },
       {
         "kind": "text",
-        "text": "Contact: Public Relations Contact: Morgan Hamori LGMG NA 833-288-5464 morgan.hamori@lgmgna.com (mailto:morgan.hamori@lgmgna.com) https://www.lgmgna.com",
+        "text": "For press inquiries, visit Media contact.",
         "links": [
           {
-            "label": "https://www.lgmgna.com",
-            "url": "https://www.lgmgna.com/"
+            "label": "Media contact",
+            "url": "/media-contact"
           }
         ]
       }
@@ -2145,15 +2169,11 @@
       },
       {
         "kind": "text",
-        "text": "Availability The welder-ready package is now available for order on both the T65J-H and T85J-H models. For more information or to place an order, please visit https://www.lgmgna.com or contact our sales team at sales@lgmgna.com.",
+        "text": "Availability The welder-ready package is now available for order on both the T65J-H and T85J-H models. For more information, preview a sales inquiry.",
         "links": [
           {
-            "label": "https://www.lgmgna.com",
-            "url": "https://www.lgmgna.com/"
-          },
-          {
-            "label": "sales@lgmgna.com",
-            "url": "mailto:sales@lgmgna.com"
+            "label": "sales inquiry",
+            "url": "/Sales-Inquiry"
           }
         ]
       },
@@ -2163,11 +2183,11 @@
       },
       {
         "kind": "text",
-        "text": "Contact: Public Relations Contact: Morgan Hamori LGMG NA 833-288-5464 morgan.hamori@lgmgna.com (mailto:morgan.hamori@lgmgna.com) https://www.lgmgna.com",
+        "text": "For press inquiries, visit Media contact.",
         "links": [
           {
-            "label": "https://www.lgmgna.com",
-            "url": "https://www.lgmgna.com/"
+            "label": "Media contact",
+            "url": "/media-contact"
           }
         ]
       }

@@ -152,6 +152,12 @@ export function Header({ sections }: { sections: Section[] }) {
               onKeyDown={(e) => {
                 if (e.key === "Enter" && shown[0])
                   window.location.assign(page(shown[0].slug));
+                if (e.key === "ArrowDown" && shown.length) {
+                  e.preventDefault();
+                  dialog.current
+                    ?.querySelector<HTMLElement>(".results a")
+                    ?.focus();
+                }
               }}
             />
             <button
@@ -174,7 +180,21 @@ export function Header({ sections }: { sections: Section[] }) {
                       " result" +
                       (results.length === 1 ? "" : "s")}
           </p>
-          <div className="results">
+          <div
+            className="results"
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+              e.preventDefault();
+              const current = e.target as HTMLElement;
+              const next =
+                e.key === "ArrowDown"
+                  ? current.nextElementSibling
+                  : current.previousElementSibling;
+              if (next instanceof HTMLElement) next.focus();
+              else if (e.key === "ArrowUp")
+                dialog.current?.querySelector("input")?.focus();
+            }}
+          >
             {shown.map((i) => (
               <a href={page(i.slug)} key={i.slug}>
                 <span>{i.title}</span>

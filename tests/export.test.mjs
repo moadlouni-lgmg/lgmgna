@@ -1,49 +1,150 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync, readdirSync } from "node:fs";
 import { load } from "cheerio";
 const read = (path) => readFileSync(path, "utf8");
-const data = (name) => JSON.parse(read("content/" + name + ".json"));
-const routes = data("sitemap"),
-  models = data("models"),
+import { createHash } from "node:crypto";
+import {
+  data,
+  contentRoutes,
+  exportedSearch,
+  forms,
+  lookups,
+} from "./routes.mjs";
+const search = exportedSearch(),
+  routes = contentRoutes(search);
+const models = data("models"),
   articles = data("articles"),
   families = data("families");
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const path = (slug) => base + "/" + (slug ? slug + "/" : "");
 const html = (slug) =>
   load(read("out/" + (slug ? slug + "/" : "") + "index.html"));
-const search = JSON.parse(read("out/search.json"));
-test("Every original page has a title, one main heading, a search exclusion, and working local links and assets", () => {
-  assert.equal(new Set(routes).size, 109);
+const files = new Set(readdirSync("out", { recursive: true }));
+const pdfs = JSON.parse(read("docs/documents.json"));
+
+test("Every exported page, link, form, fragment and asset stays within the project path", () => {
+  assert.equal(new Set(data("sitemap")).size, 109);
+  assert.equal(routes.length, 116);
+  assert.ok(
+    [...files].every(
+      (file) => !file.startsWith("api/") && !file.startsWith("review-inbox"),
+    ),
+  );
+  for (const file of files)
+    if (file.endsWith(".js"))
+      assert.doesNotMatch(
+        read("out/" + file),
+        /api\/requests|review-inbox|mcp\.cloudflare\.com|irp\.cdn-website\.com|lgmglifts\.com/,
+        file,
+      );
+  const exported = [...files]
+    .filter((n) => n.endsWith("index.html"))
+    .map((n) => n.replace(/\/?index\.html$/, ""));
+  assert.deepEqual(
+    new Set(exported),
+    new Set([...routes, "404", "_not-found"]),
+  );
   const seen = new Set();
-  for (const slug of new Set([
-    ...routes,
-    "terms---conditions",
-    "products/rough-terrain-scissor-lifts/3369e",
-    ...search.map((e) => e.slug),
-  ])) {
-    const $ = html(slug);
+  const downloads = new Set();
+  const formRoutes = [];
+  for (const slug of [...exported, "404.html"]) {
+    const $ = slug === "404.html" ? load(read("out/404.html")) : html(slug);
     assert.ok($("title").text().trim(), slug);
     assert.equal($("h1").length, 1, slug);
     assert.match($("meta[name=robots]").attr("content"), /noindex/, slug);
-    assert.equal($("form,iframe,img:not([alt])").length, 0, slug);
-    for (const el of $(
-      "a[href],script[src],img[src],link[href],source[srcset]",
-    ).toArray()) {
-      const href = el.attribs.href || el.attribs.src || el.attribs.srcset;
-      if (seen.has(href)) continue;
-      seen.add(href);
-      if (/^(https:\/\/|tel:|mailto:|#)/.test(href)) continue;
-      assert.ok(href.startsWith(base + "/"), slug + " > " + href);
-      const key = decodeURIComponent(
-        new URL(href, "https://preview.invalid").pathname,
-      ).slice(base.length);
-      const local = "out" + key + (key.endsWith("/") ? "index.html" : "");
-      assert.ok(
-        existsSync(local) && statSync(local).size > 0,
-        slug + " > " + local,
-      );
+    assert.match($(".demo-banner").text(), /demo/i, slug);
+    assert.equal(
+      $(
+        "iframe,object,embed,[action],[formaction],[ping],a:not([href]),img:not([alt]),meta[http-equiv=refresh]",
+      ).length,
+      0,
+      slug,
+    );
+    if ($("form").length) {
+      formRoutes.push(slug);
+      assert.equal($("form").length, 1, slug);
+      assert.equal($("form").attr("method"), "dialog", slug);
+      assert.equal($("form [name], input[type=file]").length, 0, slug);
+      assert.match($("main .demo-note").text(), /demo only/i, slug);
+      if (forms.includes(slug)) {
+        assert.equal($("fieldset[disabled]").length, 1);
+        assert.match($("form").text(), /Nothing is sent or saved/);
+      }
+      for (const el of $("form :is(input,select,textarea)").toArray()) {
+        assert.ok(
+          $(el).parents("label").length ||
+            $('label[for="' + el.attribs.id + '"]').length,
+          slug + " " + el.attribs.id,
+        );
+      }
     }
+    for (const el of $(
+      "[href],[src],[srcset],[poster],[imagesrcset]",
+    ).toArray()) {
+      for (const key of ["href", "src", "srcset", "poster", "imagesrcset"]) {
+        const value = el.attribs[key];
+        if (value === undefined) continue;
+        for (const href of key.endsWith("srcset")
+          ? value.split(",").map((x) => x.trim().split(/\s/)[0])
+          : [value]) {
+          const here = slug + " → " + href;
+          if (href.startsWith("#")) {
+            assert.equal($('[id="' + href.slice(1) + '"]').length, 1, here);
+            continue;
+          }
+          if (seen.has(href)) continue;
+          seen.add(href);
+          assert.ok(
+            href.startsWith(base + "/") && !href.startsWith("//"),
+            here,
+          );
+          const target = new URL(href, "https://preview.invalid");
+          assert.equal(target.origin, "https://preview.invalid", here);
+          const pathname = decodeURIComponent(target.pathname);
+          assert.ok(pathname.startsWith(base + "/"), here);
+          const rel = pathname.slice(base.length + 1);
+          const file = rel + (pathname.endsWith("/") ? "index.html" : "");
+          assert.ok(files.has(file) && statSync("out/" + file).size > 0, here);
+          if (target.hash)
+            assert.equal(
+              load(read("out/" + file))('[id="' + target.hash.slice(1) + '"]')
+                .length,
+              1,
+              here,
+            );
+          if (file.endsWith(".pdf")) downloads.add(file);
+          if (target.search)
+            assert.ok(
+              models.some((m) => target.search === "?model=" + m.code),
+              here,
+            );
+        }
+      }
+    }
+  }
+  assert.deepEqual(formRoutes.sort(), [...forms, ...lookups].sort());
+  assert.deepEqual(
+    downloads,
+    new Set(pdfs.map((p) => "documents/" + p.id + ".pdf")),
+  );
+  console.log(
+    routes.length,
+    "content routes,",
+    seen.size,
+    "unique URLs,",
+    downloads.size,
+    "PDFs",
+  );
+});
+test("Local PDF copies are identical to the verified originals", () => {
+  assert.equal(pdfs.length, 43);
+  assert.equal(new Set(pdfs.map((p) => p.id)).size, 43);
+  for (const { id, sha256 } of pdfs) {
+    const file = readFileSync("out/documents/" + id + ".pdf");
+    assert.equal(file.subarray(0, 5).toString(), "%PDF-", id);
+    assert.match(file.subarray(-1024).toString(), /%%EOF/, id);
+    assert.equal(createHash("sha256").update(file).digest("hex"), sha256, id);
   }
 });
 test("Each primary page is reachable from the home page without search", () => {
@@ -67,10 +168,10 @@ test("Model identity, specifications, legacy URLs and spec sheets agree", () => 
   assert.equal(models.length, 27);
   assert.equal(new Set(models.map((m) => m.code)).size, 27);
   for (const m of models) {
+    assert.equal(m.pdf, "/documents/" + m.code + ".pdf");
+    const pdf = pdfs.find((p) => p.id === m.code);
     assert.ok(
-      m.pdf.includes("_" + m.code + ".") ||
-        m.pdf.includes("_" + m.code + "_") ||
-        m.pdf.includes("_" + m.code + "-"),
+      [".", "_", "-"].some((sep) => pdf.source.includes("_" + m.code + sep)),
       m.pdf,
     );
     assert.ok(Object.keys(m.specs).length >= 5);
@@ -84,7 +185,7 @@ test("Model identity, specifications, legacy URLs and spec sheets agree", () => 
       const $ = html(slug);
       assert.equal($("h1").text(), m.code);
       assert.equal($("main dl dd").length, Object.keys(m.specs).length);
-      assert.equal($('a[href="' + m.pdf + '"]').length, 1);
+      assert.equal($('a[href="' + base + m.pdf + '"]').length, 1);
     }
   }
 });

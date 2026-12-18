@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { sections } from "@/components/data";
-import { base, page, photo, official } from "@/components/paths";
-import { Icon } from "@/components/icons";
+import { base, page, photo, localReview } from "@/components/paths";
 import "./global.css";
+import "./demo.css";
 import localFont from "next/font/local";
 const bodyFont = localFont({
   src: "../public/fonts/manrope.woff2",
@@ -21,7 +21,8 @@ export const metadata: Metadata = {
     template: "%s | LGMG North America",
   },
   description:
-    "Explore LGMG North America aerial lifts and telehandlers. Compare models, find specifications, and connect with local parts and service teams.",
+    "Explore LGMG North America aerial lifts and telehandlers. Compare models, find specifications and preview parts and service requests.",
+  formatDetection: { telephone: false, email: false, address: false },
   robots: { index: false, follow: false },
   icons: { icon: base + "/images/icon.png" },
 };
@@ -32,6 +33,21 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <div className="demo-banner">
+          {localReview ? (
+            <>
+              Local staging · Fictional data only ·{" "}
+              <a href={page("review-inbox")}>Test inbox</a>
+            </>
+          ) : (
+            <>
+              {process.env.NEXT_PUBLIC_STAGING === "1"
+                ? "Staging"
+                : "Design demo"}{" "}
+              <span>·</span> No live requests or lookups
+            </>
+          )}
+        </div>
         <Header sections={sections} />
         <main id="main">{children}</main>
         <footer className="footer">
@@ -52,9 +68,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <br />
                   The Colony, TX 75056, USA
                 </p>
-                <a href="tel:+18332885464">+1 833-288-5464</a>
-                <a href="mailto:sales@lgmgna.com">sales@lgmgna.com</a>
-                <a href="mailto:parts@lgmgna.com">parts@lgmgna.com</a>
+                <span>+1 833-288-5464</span>
+                <a href={page("Sales-Inquiry")}>Sales inquiry</a>
+                <a href={page("parts-order")}>Parts inquiry</a>
               </div>
               {sections.map((s) => (
                 <div key={s.label}>
@@ -71,28 +87,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               ))}
             </div>
             <div className="social">
-              {[
-                ["LinkedIn", "https://www.linkedin.com/company/lgmgna/"],
-                ["Facebook", "https://www.facebook.com/LGMGNorthAmerica"],
-                ["Instagram", "https://www.instagram.com/lgmg_na/"],
-                ["YouTube", "https://www.youtube.com/@lgmgnorthamerica4181"],
-                ["X", "https://twitter.com/LgmgNorth"],
-              ].map(([s, l]) => (
-                <a key={s} href={l}>
-                  {s}
-                  <Icon name="external" size={14} />
-                </a>
-              ))}
+              <a href={page("survey")}>Customer survey</a>
+              <a href={page("service-request")}>Technical support</a>
+              <a href={page("warranty-claim")}>Warranty claim</a>
+              <span>Social media links are unavailable in this demo.</span>
             </div>
             <div className="legal">
               <span>© {new Date().getFullYear()} LGMG North America, Inc.</span>
               <a href={page("privacy-policy")}>Privacy policy</a>
               <a href={page("terms-of-use")}>Terms of use</a>
               <a href={page("terms-conditions")}>Terms and conditions</a>
-              <a href={official}>
-                Design preview · Visit official site{" "}
-                <Icon name="external" size={14} />
-              </a>
+              <span>Design preview · No live submissions</span>
             </div>
           </div>
         </footer>

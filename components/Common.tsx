@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import { Icon } from "./icons";
-import { page, photo } from "./paths";
-import { articles, families } from "./data";
+import { page, photo, resource } from "./paths";
+import { families } from "./data";
 export function Title({
   children,
   slug,
@@ -80,29 +80,7 @@ export function Categories() {
     </div>
   );
 }
-export function Stories({ posts }: { posts: typeof articles }) {
-  return (
-    <div className="stories">
-      {posts.map((a) => (
-        <a key={a.slug} href={page(a.slug)}>
-          <div
-            className={
-              "story-img " + (Number(a.image.split("-")[1]) >= 17 ? "fit" : "")
-            }
-          >
-            <img src={photo(a.image, true)} alt="" loading="lazy" />
-          </div>
-          <small>
-            {a.blog ? "Blog" : "Press"}
-            <span />
-            {a.date}
-          </small>
-          <h3>{a.title}</h3>
-        </a>
-      ))}
-    </div>
-  );
-}
+export { Stories } from "./Stories";
 export function Callout() {
   return (
     <section className="quote">
@@ -124,7 +102,7 @@ export function LinkList({
   return (
     <div className="link-list">
       {items.map(({ label, url }) => (
-        <a key={url} href={url.startsWith("/") ? page(url.slice(1)) : url}>
+        <a key={url} href={resource(url)} download={url.endsWith(".pdf")}>
           {label}
           {url.endsWith(".pdf") ? (
             <small>
@@ -132,7 +110,7 @@ export function LinkList({
               <Icon name="download" size={19} />
             </small>
           ) : (
-            <Icon name={url.startsWith("/") ? "right" : "external"} />
+            <Icon />
           )}
         </a>
       ))}
@@ -150,13 +128,9 @@ function linked(b: Block) {
   for (const { label, url } of b.links ?? []) {
     const pos = rest.indexOf(label);
     if (pos < 0) continue;
-    const path = url.replace(/^https?:\/\/(www\.)?lgmgna\.com\//i, "/");
     nodes.push(
       rest.slice(0, pos),
-      <a
-        key={nodes.length}
-        href={path.startsWith("/") ? page(path.slice(1)) : path}
-      >
+      <a key={nodes.length} href={resource(url)}>
         {label}
       </a>,
     );

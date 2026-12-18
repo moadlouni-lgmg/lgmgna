@@ -1,0 +1,26 @@
+/*
+  X-Robots-Tag: noindex, nofollow
+
+# Keep file types consistent when Cloudflare reuses a previous upload.
+/_next/static/chunks/*.css
+  Content-Type: text/css
+/_next/static/chunks/*.js
+  Content-Type: application/javascript
+/_next/static/media/*.woff2
+  Content-Type: font/woff2
+/documents/*.pdf
+  Content-Type: application/pdf
+/images/*.webp
+  Content-Type: image/webp
+/images/icon.png
+  Content-Type: image/png
+/fonts/*.woff2
+  Content-Type: font/woff2
+/fonts/*.txt
+  Content-Type: text/plain
+/brochure-parts/*.bin
+  Content-Type: application/octet-stream
+/robots.txt
+  Content-Type: text/plain
+/BUILD_ID
+  Content-Type: application/octet-stream

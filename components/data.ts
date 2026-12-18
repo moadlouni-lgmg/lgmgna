@@ -88,6 +88,11 @@ export const directory: Entry[] = [
   ...sections.flatMap((s) => s.links),
   ...[
     ["contact", "Contact us"],
+    ["survey", "Customer survey"],
+    ["brochure-email", "Email a brochure"],
+    ["service-request", "Service & technical support inquiry"],
+    ["warranty-claim", "Warranty claim"],
+    ["career-interest", "Career interest"],
     ["Sales-Inquiry", "Request a quote"],
     ["service-center-inquiry-form", "Service center inquiry"],
   ].map(([slug, title]) => ({ slug, title, topic: "Contact" })),

@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lgmgna-review",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [
+    { "binding": "WORKER_SELF_REFERENCE", "service": "lgmgna-review" },
+  ],
+  "d1_databases": [
+    {
+      "binding": "INBOX",
+      "database_name": "lgmgna-review-inbox",
+      "database_id": "local-only",
+    },
+  ],
+  "r2_buckets": [
+    { "binding": "DOCUMENTS", "bucket_name": "lgmgna-review-documents" },
+  ],
+  "vars": { "INTAKE_MODE": "local-only" },
+}

@@ -24,9 +24,8 @@ export default function Home() {
             <div className="kicker">Parts &amp; Service</div>
             <h2>Support for your fleet</h2>
             <p>
-              Need a part or help with a machine? Call{" "}
-              <a href="tel:+18332885464">833-288-5464</a>. Press 1 for service
-              or 2 for parts.
+              Find parts, explore service options or try a sample support
+              request.
             </p>
             {[
               "Service & technical support",
@@ -71,6 +70,7 @@ export default function Home() {
           <a className="text-link" href={page("about")}>
             About LGMG <Icon />
           </a>
+          <p className="note">The original video is unavailable in the demo.</p>
         </div>
         <img loading="lazy" src={photo("team")} alt="LGMG North America team" />
       </section>

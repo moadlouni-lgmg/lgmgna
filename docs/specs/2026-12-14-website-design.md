@@ -15,3 +15,7 @@ The build targets 109 sitemap entries including 27 model pairs, six categories a
 Each page renders as static HTML. Search loads a small local index on demand. Photos switch on request, and large downloads remain on the manufacturer’s document host. Interactive controls do not require a server or retain customer information. Official inquiry links lead to live services.
 
 Test for a heading and working assets on every path, check the homepage through the smallest mobile layout, exercise catalog and navigation controls, and verify publication on GitHub Pages. Production DNS, lead processing and content management are outside this preview.
+
+## Later review revision
+
+The approved visual direction remains in place. The [self-contained review](../review.md) supersedes the original live handoffs and document hosting described above.

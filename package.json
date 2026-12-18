@@ -9,23 +9,34 @@
     "check": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "node tests/browser.mjs",
-    "context": "node scripts/context.mjs"
+    "context": "node scripts/context.mjs",
+    "build:cloudflare": "node scripts/cloudflare.mjs build",
+    "setup:local": "node scripts/cloudflare.mjs seed",
+    "start:cloudflare": "WRANGLER_SEND_METRICS=false wrangler dev --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false",
+    "test:cloudflare": "node tests/cloudflare.mjs",
+    "build:staging": "node scripts/cloudflare.mjs staging",
+    "start:staging": "WRANGLER_SEND_METRICS=false wrangler dev --config wrangler.staging.jsonc --local --ip 127.0.0.1 --port 8788 --show-interactive-dev-session=false",
+    "test:staging": "node tests/staging.mjs",
+    "deploy:staging": "npm run build:staging && wrangler deploy --config wrangler.staging.jsonc"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
-    "next": "16.5.1",
+    "@opennextjs/cloudflare": "1.21.2",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "5.20261216.1",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "cheerio": "1.2.0",
     "playwright": "1.66.0",
     "prettier": "3.10.3",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.176.0"
   }
 }

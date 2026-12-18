@@ -1,7 +1,7 @@
 import { Catalog, Photos } from "./Catalog";
 import { Icon } from "./icons";
 import { families, models, choice, category } from "./data";
-import { page, photo } from "./paths";
+import { page, photo, resource } from "./paths";
 import { Body, Crumbs, Callout, Intro, Title } from "./Common";
 export function Listing({ family }: { family?: (typeof families)[number] }) {
   const list = family ? models.filter((m) => m.family === family.id) : models;
@@ -90,7 +90,7 @@ export function Product({ m }: { m: (typeof models)[number] }) {
               Request a Quote
               <Icon name="external" />
             </a>
-            <a className="btn outline" href={m.pdf}>
+            <a className="btn outline" href={resource(m.pdf)} download>
               Spec Sheet
               <Icon name="download" size={19} />
             </a>
@@ -99,6 +99,15 @@ export function Product({ m }: { m: (typeof models)[number] }) {
             Full product brochure
             <Icon size={18} />
           </a>
+          <div className="model-parts">
+            <a
+              className="text-link"
+              href={page("parts-order") + "?model=" + m.code}
+            >
+              Request parts for {m.code}
+              <Icon size={18} />
+            </a>
+          </div>
         </div>
       </section>
       <section className="features">

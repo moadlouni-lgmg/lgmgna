@@ -112,7 +112,7 @@ console.log(
   assets.size,
   "linked files,",
   docs.length,
-  "PDFs matched the original SHA-256 hashes",
+  "PDFs matched their verified SHA-256 hashes",
 );
 const brochure = "/documents/brochure.pdf";
 const orig = readFileSync("public" + brochure);

@@ -75,6 +75,14 @@ The project uses OpenNext and Wrangler. Setup creates a table and loads the orig
 
 In local review mode only, the manuals and service bulletin pages also display a separate manufacturer reference directory with plain external links to `lgmglifts.com` (omitted from GitHub Pages and Cloudflare staging). Those links pass no model, serial number or query and do not claim North American coverage.
 
+## Service bulletin lookup
+
+The preview matches a complete sample serial number in the browser. Searches ignore case and outer whitespace. Leading zeros, internal hyphens and every other character matter. Each distinct bulletin appears once. Editing the serial clears previous results. No search terms leave the page. No AI service or login is involved.
+
+Keep only fictional examples in `content/sample-bulletins.json`. The sample PDFs in `public/documents/` are test files. Each contains its reference, model and example serial. Verify these fields and update the hashes in `docs/documents.json` when replacing a sample.
+
+For an approved live service, run `createBulletinLookup` from `components/bulletins.mjs` on a server with private serial and bulletin reference pairs. Keep the index, source files and customer details out of public builds. Reconcile each release against its complete affected-machine list, resolve conflicting records and verify the approved PDF for each reference. A missing document must remain visible as unavailable. An empty search result cannot establish whether a machine is safe.
+
 ## Edit content
 
 - Equipment and FAQs come from `content/models.json` and `content/families.json`. Keep the published model names, ratings and qualifiers.

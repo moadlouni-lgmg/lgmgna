@@ -1,0 +1,27 @@
+{
+  "machines": [
+    {
+      "serial": "DEMO-001",
+      "model": "H1056",
+      "references": ["SAMPLE-A", "SAMPLE-C"]
+    },
+    { "serial": "DEMO-002", "model": "T65J-H", "references": ["SAMPLE-B"] }
+  ],
+  "documents": [
+    {
+      "reference": "SAMPLE-A",
+      "title": "Equipment identification",
+      "pdf": "/documents/SAMPLE-A.pdf"
+    },
+    {
+      "reference": "SAMPLE-C",
+      "title": "Service records",
+      "pdf": "/documents/SAMPLE-C.pdf"
+    },
+    {
+      "reference": "SAMPLE-B",
+      "title": "Equipment identification",
+      "pdf": "/documents/SAMPLE-B.pdf"
+    }
+  ]
+}

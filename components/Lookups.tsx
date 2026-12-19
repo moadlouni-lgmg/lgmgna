@@ -4,26 +4,53 @@ import { useState } from "react";
 import { Icon } from "./icons";
 import { page, resource } from "./paths";
 
-const examples = [
-  { serial: "DEMO-001", model: "H1056", reference: "SAMPLE-A" },
-  { serial: "DEMO-002", model: "T65J-H", reference: "SAMPLE-B" },
-];
+import { createBulletinLookup } from "./bulletins.mjs";
+import catalog from "../content/sample-bulletins.json";
+
+const { machines, documents } = catalog;
+const lookup = createBulletinLookup(
+  machines.flatMap(({ serial, references }) =>
+    references.map((reference) => ({ serial, reference })),
+  ),
+);
+function BulletinDownload({ reference }: { reference: string }) {
+  const doc = documents.find((d) => d.reference === reference);
+  return (
+    <li>
+      <div>
+        <strong>{reference}</strong>
+        {doc && <span>{doc.title}</span>}
+      </div>
+      {doc?.pdf ? (
+        <a
+          className="text-link"
+          download
+          href={resource(doc.pdf)}
+          aria-label={`Download ${reference} PDF`}
+        >
+          <Icon name="download" size={18} /> Download PDF
+        </a>
+      ) : (
+        <span>PDF unavailable</span>
+      )}
+    </li>
+  );
+}
 
 export function Bulletins() {
   const [serial, setSerial] = useState("");
-  const [searched, setSearched] = useState(false);
-  const match = examples.find((e) => e.serial === serial.trim().toUpperCase());
-  const empty = !serial.trim();
+  const [result, setResult] = useState<ReturnType<typeof lookup> | null>(null);
+  const machine = result && machines.find((m) => m.serial === result.serial);
   function change(value: string) {
     setSerial(value);
-    setSearched(false);
+    setResult(null);
   }
   return (
     <div>
       <div className="demo-note">
         <strong>Demo only · Fictional records</strong>
-        Real bulletins and serial checks are unavailable. Never use these
-        examples for maintenance, safety or warranty decisions.
+        Use a sample serial number. These PDFs contain no service instructions.
+        Never use this demo to make safety or maintenance decisions.
       </div>
       <noscript>Enable JavaScript to try the sample lookup.</noscript>
       <form
@@ -33,7 +60,7 @@ export function Bulletins() {
         noValidate
         onSubmit={(e) => {
           e.preventDefault();
-          setSearched(true);
+          setResult(lookup(serial));
         }}
       >
         <label htmlFor="serial">Sample serial number</label>
@@ -41,80 +68,81 @@ export function Bulletins() {
           id="serial"
           placeholder="DEMO-001"
           value={serial}
-          maxLength={48}
+          spellCheck={false}
           required
-          aria-invalid={searched && empty}
+          aria-invalid={
+            result?.status === "empty" || result?.status === "invalid"
+          }
           aria-describedby="examples bulletin-result"
           onChange={(e) => change(e.target.value)}
         />
         <div id="examples">
           Try{" "}
-          {examples.map((e) => (
-            <button
-              type="button"
-              key={e.serial}
-              onClick={() => change(e.serial)}
-            >
-              {e.serial}
+          {machines.map(({ serial: id }) => (
+            <button type="button" key={id} onClick={() => change(id)}>
+              {id}
             </button>
           ))}
         </div>
         <button type="submit" className="btn">
-          Look up sample <Icon name="search" size={20} />
+          Find bulletins <Icon name="search" size={20} />
         </button>
       </form>
-      <div id="bulletin-result" role="status">
-        {searched &&
-          (empty ? (
-            <p className="field-error">Enter a sample serial number.</p>
-          ) : match ? (
-            <div className="demo-result">
-              <h3>Fictional bulletin example</h3>
+      <div id="bulletin-result" role="status" aria-atomic="true">
+        {result?.status === "empty" && (
+          <p className="field-error">Enter a sample serial number.</p>
+        )}
+        {result?.status === "invalid" && (
+          <p className="field-error">
+            Use the full sample serial number, including the hyphen.
+          </p>
+        )}
+        {result?.status === "unknown" && (
+          <p>
+            No matching sample. Check the full serial number. No real machine
+            was checked.
+          </p>
+        )}
+        {result?.status === "matched" && (
+          <div className="demo-result">
+            <h3>
+              {result.references.length === 1
+                ? "1 sample bulletin"
+                : `${result.references.length} sample bulletins`}
+            </h3>
+            {machine && (
               <p>
-                {match.reference} · {match.model} · {match.serial}
+                {machine.model} · {machine.serial}
               </p>
-              <p>
-                Sample data only. This reference has no technical instructions
-                or real machine status. Bulletin PDF unavailable.
-              </p>
+            )}
+            <ul className="bulletin-downloads">
+              {result.references.map((reference) => (
+                <BulletinDownload key={reference} reference={reference} />
+              ))}
+            </ul>
+            {machine && (
               <a
                 className="text-link"
-                href={page("service-request") + "?model=" + match.model}
+                href={page("service-request") + "?model=" + machine.model}
               >
                 Try a support inquiry <Icon />
               </a>
-            </div>
-          ) : (
-            <p>
-              No matching sample. Only DEMO-001 and DEMO-002 are included. No
-              real machine was checked.
-            </p>
-          ))}
+            )}
+          </div>
+        )}
       </div>
       <details>
         <summary>
           All sample bulletins <Icon name="plus" />
         </summary>
-        <p>
-          Fictional examples only. Original advisories and downloads are
-          unavailable.
-        </p>
-        {examples.map((e) => (
-          <button
-            className="text-link sample-row"
-            type="button"
-            key={e.serial}
-            onClick={() => {
-              change(e.serial);
-              setSearched(true);
-              document
-                .getElementById("bulletin-result")
-                ?.scrollIntoView({ block: "center" });
-            }}
-          >
-            {e.reference} · {e.model} · {e.serial} <Icon size={18} />
-          </button>
-        ))}
+        <ul className="bulletin-downloads">
+          {documents.map((sample) => (
+            <BulletinDownload
+              key={sample.reference}
+              reference={sample.reference}
+            />
+          ))}
+        </ul>
       </details>
     </div>
   );
@@ -132,13 +160,13 @@ export function Manuals({
   const [code, setCode] = useState("");
   const [searched, setSearched] = useState(false);
   const model = models.find((m) => m.code === code);
-  const sample = examples.find((e) => e.model === code);
+  const sample = machines.find((e) => e.model === code);
   return (
     <div>
       <div className="demo-note">
         <strong>Demo only · Sample library</strong>
         Original manuals and parts catalogs are unavailable. Try{" "}
-        {examples.map((e) => e.model).join(" or ")} for a fictional listing.
+        {machines.map((e) => e.model).join(" or ")} for a fictional listing.
         Only model spec sheets are available here.
       </div>
       <noscript>Enable JavaScript to try the sample library.</noscript>
@@ -204,7 +232,7 @@ export function Manuals({
               <h3>{sample ? "Fictional listing" : "No sample listing"}</h3>
               <p>
                 {category} · {code}
-                {sample && " · " + sample.reference}
+                {sample && " · " + sample.references[0]}
               </p>
               <p>
                 Document unavailable in this demo. A specification sheet cannot

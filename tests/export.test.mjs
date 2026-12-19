@@ -149,9 +149,10 @@ test("Every exported page, link, form, fragment and asset stays within the proje
     "PDFs",
   );
 });
-test("Local PDF copies are identical to the verified originals", () => {
-  assert.equal(pdfs.length, 43);
-  assert.equal(new Set(pdfs.map((p) => p.id)).size, 43);
+test("Original and sample PDFs match their verified hashes", () => {
+  assert.equal(pdfs.filter((p) => !p.sample).length, 43);
+  assert.equal(pdfs.filter((p) => p.sample).length, 3);
+  assert.equal(new Set(pdfs.map((p) => p.id)).size, pdfs.length);
   for (const { id, sha256 } of pdfs) {
     const file = readFileSync("out/documents/" + id + ".pdf");
     assert.equal(file.subarray(0, 5).toString(), "%PDF-", id);

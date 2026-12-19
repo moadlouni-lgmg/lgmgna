@@ -24,7 +24,20 @@ function issue(field: Field, value: string, today: string) {
       !/^\d{7,15}$/.test(value.replace(/\D/g, "")))
   )
     return "Use 7 to 15 digits.";
-  if (
+  if (field.allowBareDomain) {
+    const address = /^https?:\/\//i.test(value) ? value : "https://" + value;
+    const website = URL.canParse(address) ? new URL(address) : null;
+    if (
+      !website ||
+      /[\s\\]/.test(value) ||
+      !/^(?:https?:\/\/)?[^/:?#]+(?::[0-9]+)?(?:[/?#]|$)/i.test(value) ||
+      !website.hostname.includes(".") ||
+      website.hostname.split(".").some((part) => !part) ||
+      website.username ||
+      website.password
+    )
+      return "Enter a website such as example.com.";
+  } else if (
     field.type === "url" &&
     (!/^https?:\/\//i.test(value) || !URL.canParse(value))
   )

@@ -10,7 +10,8 @@ import {
 } from "react";
 import type { Field, Workflow } from "./workflows";
 import { Icon } from "./icons";
-import { page, photo } from "./paths";
+import { page, photo, staging } from "./paths";
+import { quotePreview } from "./quote";
 
 import { validate, type Values } from "./validation";
 type Model = { code: string; name: string; slug: string };
@@ -37,6 +38,7 @@ export function DemoForm({
   const result = useRef<HTMLDivElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const equipment = models.find((m) => m.code === values.equipment);
+  const showQuote = staging && slug === "Sales-Inquiry";
   const now = new Date();
   const today = [
     now.getFullYear(),
@@ -98,7 +100,7 @@ export function DemoForm({
         setPending(false);
       }
     }
-    setValues(equipment ? { equipment: equipment.code } : {});
+    if (!showQuote) setValues(equipment ? { equipment: equipment.code } : {});
     setComplete(true);
   }
 
@@ -167,7 +169,8 @@ export function DemoForm({
     return (
       <input
         {...shared}
-        type={f.type || "text"}
+        type={f.allowBareDomain ? "text" : f.type || "text"}
+        inputMode={f.allowBareDomain ? "url" : undefined}
         value={value}
         min={f.min}
         step={f.step}
@@ -182,7 +185,11 @@ export function DemoForm({
         }
         maxLength={160}
         placeholder={
-          f.type === "email" || f.id === "serial" ? f.sample : undefined
+          f.type === "email" ||
+          f.id === "serial" ||
+          (showQuote && f.id === "phone")
+            ? f.sample
+            : undefined
         }
       />
     );
@@ -202,7 +209,7 @@ export function DemoForm({
                 ? "Test request recorded"
                 : "Demo complete"}
             </h2>
-            {equipment && (
+            {equipment && !showQuote && (
               <p>
                 {equipment.code} · {equipment.name}
               </p>
@@ -221,11 +228,38 @@ export function DemoForm({
             ) : (
               <p>{confirmation} Nothing was sent or saved.</p>
             )}
+            {showQuote && (
+              <div className="quote-preview">
+                <h3>Sales inquiry preview</h3>
+                <dl>
+                  {quotePreview(values).map(({ id, label, value }) => (
+                    <div key={id}>
+                      <dt>{label}</dt>
+                      <dd>{value || <span>Not provided</span>}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => {
+                    setComplete(false);
+                    requestAnimationFrame(() =>
+                      form.current?.querySelector("select")?.focus(),
+                    );
+                  }}
+                >
+                  Edit request
+                </button>
+              </div>
+            )}
             <button
               type="button"
               className="text-link"
               onClick={() => {
                 requestId.current = "";
+                if (showQuote)
+                  setValues(equipment ? { equipment: equipment.code } : {});
                 setComplete(false);
                 requestAnimationFrame(() =>
                   form.current
@@ -314,7 +348,8 @@ export function DemoForm({
                   <p className="sales-disclosure">
                     The official Sales form may use your information for
                     marketing communications. You can opt out at any time. This
-                    demo does not subscribe you.
+                    demo does not subscribe you. Leave out sensitive
+                    information.
                   </p>
                 )}
                 <button type="submit" className="btn">

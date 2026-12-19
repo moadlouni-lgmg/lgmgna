@@ -7,7 +7,7 @@
 | Start | Try | Expected result |
 | --- | --- | --- |
 | Equipment | Compare two or three models, switch photos and request a quote or parts | The model carries through to the form. An unknown model cannot inject a value. |
-| Sales | Try the quote form with a model selected. Clear the referral source. | The demo requires a referral source. The official sales link opens a separate page without copying your details. |
+| Sales | [Start a T65J-H quote](https://staging.lgmgna.workers.dev/Sales-Inquiry/?model=T65J-H), choose **Use sample data** and **Preview quote request**. Select **Edit request** and clear the referral source. | Staging displays all nine fields. The message includes the model, quantity and timing when provided. Editing preserves your entries. A missing referral prevents a second preview. **Start again** clears contact details. |
 | Support | Search for DEMO-001, then DEMO-002. Download each PDF. Try DEMO-00. | H1056 has SAMPLE-A and SAMPLE-C. T65J-H has SAMPLE-B. Each PDF should match the model, sample serial and reference. An incomplete serial returns no match. |
 | Manuals | Try H1056 and A30JE across the five document types | A fictional listing or a no-sample message. The original manufacturer spec sheet is available separately. |
 | Forms | Leave fields blank, use sample data and clear the quote referral field. Try a malformed website URL, then leave it blank | Field errors, confirmation and restart. Only local Cloudflare mode writes an inbox entry. |
@@ -17,7 +17,7 @@
 
 ## What the preview covers
 
-There are 27 equipment models, six equipment families and 23 articles. The 12 forms use sample information and cannot deliver a request. The quote demo includes the nine original sales fields. Name, email, city, state or province, company name and referral source are required. Phone, website, message and the three equipment and timing questions are optional. The serial and document searches show fictional results. Original manufacturer documents are available separately. The preview does not verify job availability, warranty eligibility or service instructions.
+There are 27 equipment models, six equipment families and 23 articles. The 12 forms use sample information and cannot deliver a request. The quote demo includes the nine original sales fields. Name, email, city, state or province, company name and referral source are required. Phone, website, message and the three equipment and timing questions are optional. The official sales link opens a separate page without copying your entries. The serial and document searches show fictional results. Original manufacturer documents are available separately. The preview does not verify job availability, warranty eligibility or service instructions.
 
 On staging, official links open a real site or app. Do not send test requests there. Manual searches, the manufacturer bulletin tool, the survey and video links open in a separate tab. The preview does not embed third-party scripts. Some original documents contain printed contact details. To report an issue, include the staging page URL, device, browser, what you tried, what you expected and a screenshot with no personal information.
 

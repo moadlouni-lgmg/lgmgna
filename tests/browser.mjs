@@ -198,7 +198,11 @@ try {
         await p.locator("#source").fill("Trade show");
         await p.locator("#website").fill("invalid");
         await assertInvalid("website");
+        await p.locator("#website").fill("javascript:example.com");
+        await assertInvalid("website");
         await p.locator("#website").fill("");
+        await p.locator("#message").fill("");
+        await p.locator("#phone").fill("");
         await p.locator("#equipment").selectOption("");
         await p.locator("#quantity").fill("");
         await p.locator("#timeline").selectOption("");
@@ -210,6 +214,23 @@ try {
           optionalCount,
           "Unexpected form traffic for " + slug,
         );
+        if (staging) {
+          assert.equal(await p.locator(".quote-preview dd span").count(), 3);
+          await btn("Edit request").click();
+          assert.equal(await p.locator("#source").inputValue(), "Trade show");
+          await p.locator("#website").fill("example.com");
+          await p.locator("#source").fill("Show\nDemo");
+          await p.locator("#message").fill("<b>Example only</b>");
+          await submit.click();
+          await p.locator(".quote-preview").waitFor();
+          const preview = p.locator(".quote-preview");
+          assert.equal(await preview.locator("b").count(), 0);
+          assert.deepEqual(
+            (await preview.locator("dd").allTextContents()).slice(-3),
+            ["example.com", "Show\nDemo", "<b>Example only</b>"],
+          );
+          assert.equal(requests.length, optionalCount);
+        }
         await btn("Start again").click();
         await btn("Use sample data").click();
       }
@@ -239,6 +260,33 @@ try {
         /Demo complete.*Nothing was sent or saved/,
         slug,
       );
+      if (slug === "Sales-Inquiry" && staging) {
+        const preview = p.locator(".quote-preview");
+        assert.deepEqual(await preview.locator("dt").allTextContents(), [
+          "Name",
+          "Email",
+          "City",
+          "State",
+          "Company name",
+          "Phone",
+          "Website URL",
+          "How did you hear about us?",
+          "Comment or Message",
+        ]);
+        assert.deepEqual(await preview.locator("dd").allTextContents(), [
+          "Alex Example",
+          "alex@example.com",
+          "Dallas",
+          "TX",
+          "Example Rentals",
+          "+1 202-555-0147",
+          "https://example.com",
+          "Trade show",
+          "Pricing for a sample rental fleet.\nModel — H1056\nQuantity — 2\nWhen needed — 1–3 months",
+        ]);
+      } else {
+        assert.equal(await p.locator(".quote-preview").count(), 0);
+      }
       assert.equal(await p.locator("main form").count(), 0, slug);
       assert.equal(p.url(), before, slug);
       assert.equal(
@@ -248,6 +296,7 @@ try {
       );
       await btn("Start again").click();
       assert.equal(await p.locator("main form").count(), 1, slug);
+      assert.equal(await p.locator(".quote-preview").count(), 0);
       assert.equal(await p.locator("main form input:checked").count(), 0, slug);
       assert.ok(
         await p

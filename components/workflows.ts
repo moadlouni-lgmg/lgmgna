@@ -9,6 +9,7 @@ export type Field = {
   wide?: boolean;
   section?: string;
   optional?: boolean;
+  allowBareDomain?: boolean;
   min?: number;
   step?: number;
 };
@@ -139,9 +140,9 @@ export const workflows: Record<string, Workflow> = {
       email,
       ...location,
       { ...company, label: "Company name" },
-      phone,
-      { ...website, label: "Website URL", wide: true },
-      source,
+      { ...phone, sample: "+1 202-555-0147" },
+      { ...website, label: "Website URL", wide: true, allowBareDomain: true },
+      { ...source, type: "textarea" },
       {
         ...message("Comment or Message", "Pricing for a sample rental fleet."),
         optional: true,

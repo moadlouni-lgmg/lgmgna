@@ -124,7 +124,17 @@ await each(pages, async (path) => {
     assert.equal($(".official-service a").attr("href"), destinations.contact);
   if (path === "/Sales-Inquiry/") {
     for (const id of ["source", "name", "email", "city", "region", "company"])
-      assert.equal($("#" + id).length, 1, id);
+      assert.equal($("#" + id + "[required]").length, 1, id);
+    for (const id of [
+      "website",
+      "phone",
+      "message",
+      "equipment",
+      "quantity",
+      "timeline",
+    ])
+      assert.equal($("#" + id + ":not([required])").length, 1, id);
+    assert.equal($("textarea#source").length, 1);
     assert.match($(".sales-disclosure").text(), /opt out/);
   }
   if (path === "/warranty/")

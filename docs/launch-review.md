@@ -6,7 +6,7 @@ Staging accepts fictional examples only. Its forms do not submit to the live sit
 
 | Area | What to verify in an isolated environment |
 | --- | --- |
-| Sales | The home and equipment quote buttons preserve the selected model. Both sales links open the same official destination. Verify the lead owner, referral source, follow-up, duplicate handling and marketing notice before connecting a new form. |
+| Sales | The home and equipment quote buttons preserve the selected model. Both sales links open the same official destination. The staging preview shows the public field labels and appends equipment details to the message. Before connecting a new form, confirm whether it creates a lead or a deal, who owns it, how to match existing contacts and where website and referral values go. Verify follow-up and marketing consent separately. |
 | Service, Parts and Media | Check the full request reaches the right restricted queue before a staff alert. Test notification failure and retry with the same receipt. Confirm the external Media destination with the owner. |
 | Warranty | Keep registration and claim filing separate. Verify signature, date, retained documents, access and customer confirmation. Preserve the two regional claim forms and their instructions. |
 | Staff | Confirm departmental access and history retention. Test with an authorized user and a user from another department. Preserve a verified export before retiring the old inbox. |

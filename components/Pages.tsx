@@ -327,7 +327,7 @@ export function PageContent({ slug }: { slug: string }) {
           <div>
             <div className="kicker">Parts &amp; Service</div>
             <h1>Service bulletins</h1>
-            <p>Try a serial number lookup using a sample machine.</p>
+            <p>Enter a sample serial number to find and download its bulletins.</p>
             <Bulletins />
           </div>
           <div className="demo-side">

@@ -73,6 +73,14 @@ Open [the local Cloudflare build](http://127.0.0.1:8787/). Pick a model, request
 
 The project uses OpenNext and Wrangler. Setup creates a table and loads the original brochure into local emulated R2. No Cloudflare sign-in or live resources are needed. The local `wrangler.jsonc` uses a local database placeholder, has no public routes and disables preview URLs. The server only accepts local test submissions. Never deploy this local configuration.
 
+## Service bulletin lookup
+
+The preview matches a complete sample serial number in the browser. Searches ignore case and outer whitespace. Leading zeros, internal hyphens and every other character matter. Each distinct bulletin appears once. Editing the serial clears previous results. No search terms leave the page. No AI service or login is involved.
+
+Keep only fictional examples in `content/sample-bulletins.json`. The sample PDFs in `public/documents/` are test files. Each contains its reference, model and example serial. Verify these fields and update the hashes in `docs/documents.json` when replacing a sample.
+
+For an approved live service, run `createBulletinLookup` from `components/bulletins.mjs` on a server with private serial and bulletin reference pairs. Keep the index, source files and customer details out of public builds. Reconcile each release against its complete affected-machine list, resolve conflicting records and verify the approved PDF for each reference. A missing document must remain visible as unavailable. An empty search result cannot establish whether a machine is safe.
+
 ## Edit content
 
 - Equipment and FAQs come from `content/models.json` and `content/families.json`. Keep the published model names, ratings and qualifiers.

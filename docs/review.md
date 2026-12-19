@@ -7,12 +7,12 @@
 | Start | Try | Expected result |
 | --- | --- | --- |
 | Equipment | Compare two or three models, switch photos and request a quote or parts | The model carries through to the form. An unknown model cannot inject a value. |
-| Support | Search for DEMO-001, DEMO-002 and an unknown serial | Two fictional records and a no-match state. No real status, instructions or coverage decision. |
+| Support | Search for DEMO-001, then DEMO-002. Download each PDF. Try DEMO-00. | H1056 has SAMPLE-A and SAMPLE-C. T65J-H has SAMPLE-B. Each PDF should match the model, sample serial and reference. An incomplete serial returns no match. |
 | Manuals | Try H1056 and A30JE across the five document types | A fictional listing or a no-sample message. The original manufacturer spec sheet is available separately. |
 | Forms | Leave fields blank, try invalid values, then use sample data | Field errors, confirmation and restart. Only local Cloudflare mode writes an inbox entry. |
 | Warranty | Review the five PDFs, try registration and a sample claim | No actual registration, signature, eligibility check or claim. |
 | News and resources | Search by title, author or date. Open a gallery image and reveal a share link. | Local pages and images. No mail program, social post or external navigation. |
-| Downloads | Open a model sheet, inspection form, job description or brochure | All 43 documents are local copies with verified hashes. The brochure loads only on request. |
+| Downloads | Open a model sheet, inspection form, job description or brochure | The 43 original documents and three fictional bulletin PDFs have verified hashes. The brochure loads only on request. |
 
 ## What the preview covers
 
@@ -25,7 +25,7 @@ Video embeds, directions, third-party searches, external sharing and live commun
 - Static export tests cover the 109 original paths and all added content routes, original model aliases, search reachability, headings, local anchors, form behavior without a server, document hashes and browser asset paths. They reject Cloudflare inbox code in the public bundle.
 - Browser checks exercise all 12 workflows, both lookups, keyboard navigation, filters, comparison, image switching, archives, galleries, service details, downloads and mobile navigation. Outbound and non-read requests are blocked in the static tests. Width checks cover every content route at 320 px and representative pages and all workflows through 1440 px.
 - Local Cloudflare tests use the loopback server only. They verify all 116 content routes, D1 read-back for each form, bad origins and input, retry safety, conflict handling, and R2 full and partial reads. Static exports omit the three Cloudflare-only JavaScript entry points.
-- Staging checks cover all 116 pages on the hosted Next.js build, the linked files and their media types, all 43 original PDF hashes, partial brochure reads, indexing exclusions and the absence of the local-only routes. No hosted test sends a form request.
+- Staging checks cover all 116 pages on the hosted Next.js build, the linked files and their media types, all 43 original PDF hashes and three sample PDF hashes, partial brochure reads, indexing exclusions and the absence of the local-only routes. No hosted test sends a form request.
 
 ## Before a production release
 

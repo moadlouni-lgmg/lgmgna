@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { serve } from "../scripts/serve.mjs";
 import assert from "node:assert/strict";
@@ -248,20 +249,59 @@ try {
     await submit.click();
     const result = p.locator("#bulletin-result");
     assert.match(await result.textContent(), /Enter a sample/);
+    const serial = p.locator("#serial");
+    const downloadSamples = async (refs) => {
+      assert.equal(await result.locator("a[download]").count(), refs.length);
+      for (const ref of refs) {
+        const [pdf] = await Promise.all([
+          p.waitForEvent("download"),
+          result
+            .getByRole("link", { name: "Download " + ref + " PDF" })
+            .click(),
+        ]);
+        const file = "documents/" + ref + ".pdf";
+        assert.equal(pdf.url(), url + file);
+        assert.equal(await pdf.failure(), null);
+        assert.deepEqual(
+          readFileSync(await pdf.path()),
+          readFileSync("public/" + file),
+        );
+      }
+    };
     await btn("DEMO-001").click();
-    await p.locator("#serial").press("Enter");
-    assert.match(await result.textContent(), /Fictional.*H1056.*DEMO-001/);
-    await p.locator("#serial").fill("  unknown  ");
-    assert.equal(await result.textContent(), "");
+    await serial.press("Enter");
+    assert.match(
+      await result.textContent(),
+      /2 sample bulletins.*H1056.*DEMO-001/,
+    );
+    await downloadSamples(["SAMPLE-A", "SAMPLE-C"]);
+    for (const input of ["  unknown  ", "DEMO-00", "DEMO-1"]) {
+      await serial.fill(input);
+      assert.equal(await result.textContent(), "");
+      await submit.click();
+      assert.match(
+        await result.textContent(),
+        /No matching sample.*No real machine was checked/,
+      );
+      assert.equal(await result.locator("a").count(), 0);
+    }
+    await serial.fill("DEMO--002");
+    await submit.click();
+    assert.equal(await serial.getAttribute("aria-invalid"), "true");
+    await serial.fill("  demo-002 ");
     await submit.click();
     assert.match(
       await result.textContent(),
-      /No matching sample.*No real machine was checked/,
+      /1 sample bulletin.*T65J-H.*DEMO-002/,
     );
+    await downloadSamples(["SAMPLE-B"]);
     await p.locator("summary").click();
-    await p.locator(".sample-row").last().click();
-    assert.match(await result.textContent(), /Fictional.*T65J-H.*DEMO-002/);
-    await result.getByRole("link").click();
+    assert.equal(await p.locator("details[open] a[download]").count(), 3);
+    assert.ok(
+      !requests.some((r) => /demo-00/i.test(r)),
+      "Serial numbers stay in the browser",
+    );
+    await result.getByRole("link", { name: "Try a support inquiry" }).click();
     await p.waitForFunction(
       () => document.querySelector("#equipment")?.value === "T65J-H",
     );

@@ -213,5 +213,23 @@
     "id": "sales-midwest",
     "source": "https://irp.cdn-website.com/094d570e/files/uploaded/LGMG-NA-Regional-Sales-Manager-US-Midwest-_Job-Description.pdf",
     "sha256": "5be54dd950d28b61b4ec6f60e4a6068becf65adad80408988b7656e1a7b56b73"
+  },
+  {
+    "id": "SAMPLE-A",
+    "source": "Fictional download test from content/sample-bulletins.json",
+    "sha256": "858a1bba5ad5eedea21e54223f9bfe2c80c3737a8934f0dd70ab1e0f11e6209e",
+    "sample": true
+  },
+  {
+    "id": "SAMPLE-C",
+    "source": "Fictional download test from content/sample-bulletins.json",
+    "sha256": "ecc4a44df9b2f8d545c19e9ccddc15624690c3b2491b831d0cfb94b9a44e9cbe",
+    "sample": true
+  },
+  {
+    "id": "SAMPLE-B",
+    "source": "Fictional download test from content/sample-bulletins.json",
+    "sha256": "276e8de9f9b6efb3051f858b412ef58cda9b7825a6b9ce29bb16c404a11824e8",
+    "sample": true
   }
 ]

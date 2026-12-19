@@ -1,12 +1,26 @@
+import {
+  routeMetadata,
+  routeJsonLd,
+  serializeJsonLd,
+} from "@/components/metadata";
 import { Hero } from "@/components/Hero";
 import { articles } from "@/components/data";
-import { page, photo } from "@/components/paths";
+import { OfficialLink } from "@/components/OfficialLinks";
+import { page, photo, staging } from "@/components/paths";
 import { Title, Stories, Categories, Callout } from "@/components/Common";
 import { Icon } from "@/components/icons";
+export const metadata = routeMetadata();
 export default function Home() {
+  const jsonLd = routeJsonLd();
   return (
     <>
       <Hero />
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+        />
+      )}
       <section className="shell equipment">
         <Title slug="products" label="View all models">
           Our Equipment
@@ -70,7 +84,15 @@ export default function Home() {
           <a className="text-link" href={page("about")}>
             About LGMG <Icon />
           </a>
-          <p className="note">The original video is unavailable in the demo.</p>
+          <p className="note">
+            {staging ? (
+              <OfficialLink className="text-link" to="youtube">
+                Watch LGMG North America videos
+              </OfficialLink>
+            ) : (
+              "The original video is unavailable in the demo."
+            )}
+          </p>
         </div>
         <img loading="lazy" src={photo("team")} alt="LGMG North America team" />
       </section>

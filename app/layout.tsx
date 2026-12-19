@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { sections } from "@/components/data";
-import { base, page, photo, localReview } from "@/components/paths";
+import { OfficialLink } from "@/components/OfficialLinks";
+import { base, page, photo, localReview, staging } from "@/components/paths";
 import "./global.css";
 import "./demo.css";
 import localFont from "next/font/local";
@@ -68,7 +69,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                   <br />
                   The Colony, TX 75056, USA
                 </p>
-                <span>+1 833-288-5464</span>
+                {staging ? (
+                  <>
+                    <OfficialLink to="phone">+1 833-288-5464</OfficialLink>
+                    <span>Press 1 for Service or 2 for Parts</span>
+                    <OfficialLink to="salesEmail">
+                      sales@lgmgna.com
+                    </OfficialLink>
+                  </>
+                ) : (
+                  <span>+1 833-288-5464</span>
+                )}
                 <a href={page("Sales-Inquiry")}>Sales inquiry</a>
                 <a href={page("parts-order")}>Parts inquiry</a>
               </div>
@@ -90,7 +101,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <a href={page("survey")}>Customer survey</a>
               <a href={page("service-request")}>Technical support</a>
               <a href={page("warranty-claim")}>Warranty claim</a>
-              <span>Social media links are unavailable in this demo.</span>
+              {staging ? (
+                <>
+                  <OfficialLink to="linkedin">LinkedIn</OfficialLink>
+                  <OfficialLink to="facebook">Facebook</OfficialLink>
+                  <OfficialLink to="instagram">Instagram</OfficialLink>
+                  <OfficialLink to="youtube">YouTube</OfficialLink>
+                  <OfficialLink to="twitter">X</OfficialLink>
+                </>
+              ) : (
+                <span>Social media links are unavailable in this demo.</span>
+              )}
             </div>
             <div className="legal">
               <span>© {new Date().getFullYear()} LGMG North America, Inc.</span>

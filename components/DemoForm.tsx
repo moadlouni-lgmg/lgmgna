@@ -310,6 +310,13 @@ export function DemoForm({
                     {failure}
                   </p>
                 )}
+                {slug === "Sales-Inquiry" && (
+                  <p className="sales-disclosure">
+                    The official Sales form may use your information for
+                    marketing communications. You can opt out at any time. This
+                    demo does not subscribe you.
+                  </p>
+                )}
                 <button type="submit" className="btn">
                   {pending
                     ? "Recording…"

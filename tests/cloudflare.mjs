@@ -3,7 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { load } from "cheerio";
-import { forms, contentRoutes } from "./routes.mjs";
+import { forms, contentRoutes, expectedRoutes } from "./routes.mjs";
 
 // Never use a configurable network destination for test POSTs.
 const origin = "http://127.0.0.1:8787";
@@ -56,7 +56,7 @@ assert.equal(inbox(".local-directory, a[href*='lgmglifts.com']").length, 0);
 const routes = contentRoutes(
   await (await fetch(origin + "/search.json", { redirect: "error" })).json(),
 );
-assert.equal(routes.length, 116);
+assert.equal(routes.length, expectedRoutes);
 for (const slug of routes) {
   const $ = await read(slug);
   assert.match($(".demo-banner").text(), /Local staging/, slug);

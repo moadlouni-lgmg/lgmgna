@@ -1,3 +1,4 @@
+export const staging = process.env.NEXT_PUBLIC_STAGING === "1";
 export const localReview = process.env.NEXT_PUBLIC_LOCAL_INBOX === "1";
 export const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const page = (slug = "") => base + "/" + (slug ? slug + "/" : "");

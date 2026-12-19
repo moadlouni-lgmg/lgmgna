@@ -1,7 +1,8 @@
 import { Catalog, Photos } from "./Catalog";
 import { Icon } from "./icons";
 import { families, models, choice, category } from "./data";
-import { page, photo, resource } from "./paths";
+import { OfficialLink } from "./OfficialLinks";
+import { page, photo, resource, staging } from "./paths";
 import { Body, Crumbs, Callout, Intro, Title } from "./Common";
 export function Listing({ family }: { family?: (typeof families)[number] }) {
   const list = family ? models.filter((m) => m.family === family.id) : models;
@@ -99,6 +100,13 @@ export function Product({ m }: { m: (typeof models)[number] }) {
             Full product brochure
             <Icon size={18} />
           </a>
+          {staging && m.code === "SS1932ER" && (
+            <div className="model-parts">
+              <OfficialLink className="text-link" to="microVideo">
+                Watch the product video
+              </OfficialLink>
+            </div>
+          )}
           <div className="model-parts">
             <a
               className="text-link"

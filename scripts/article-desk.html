@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob:; form-action 'none'">
+<title>LGMG Article Desk</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--sub:#f9f9fb;--ink:#1d1d1f;--muted:#515154;--line:#d2d2d7;--soft:#e5e5ea;--accent:#0066cc;--accent-h:#0052a3;--accent-s:#eef5fc;--ok:#146c43;--ok-bg:#eaf6ef;--ok-b:#b7e1c9;--warn:#7c4a03;--warn-bg:#fff7e6;--warn-b:#f3d9a4;--bad:#b42318;--bad-bg:#fef2f2;--bad-b:#f5c2c0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 24px 40px}
+.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.brand h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:24px;align-items:start}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.preview-col{position:static!important}}
+.stack{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--soft);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.card h2{margin:0 0 14px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+label.lbl{font-size:13px;font-weight:600;color:var(--ink)}
+.hint{font-size:12px;color:var(--muted)}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;transition:border-color .15s}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,label.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+.inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inline input[type=text]{flex:1;min-width:160px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 13px/1 inherit;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--sub)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent-h);border-color:var(--accent-h)}
+.btn.sm{padding:6px 10px;font-size:12px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.ghost:hover{background:var(--sub);color:var(--ink)}
+.btn.danger:hover{color:var(--bad);background:var(--bad-bg)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.seg{display:inline-flex;background:var(--bg);padding:3px;border-radius:999px;border:1px solid var(--soft);width:fit-content}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 13px/1 inherit;padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--sub);border:1px solid var(--soft);font-size:13px;cursor:pointer}
+.check input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--accent);flex:none}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--sub);color:var(--muted);border:1px solid var(--soft)}
+.pill.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-b)}
+.pill.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-b)}
+.pill.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-b)}
+.pill.accent{background:var(--accent-s);color:var(--accent);border-color:transparent}
+.status{border-radius:12px;padding:12px 14px;font-size:13px;border:1px solid var(--soft);background:#fff}
+.status.ok{background:var(--ok-bg);border-color:var(--ok-b);color:var(--ok)}
+.status.bad{background:var(--bad-bg);border-color:var(--bad-b);color:var(--bad)}
+.status.warn{background:var(--warn-bg);border-color:var(--warn-b);color:var(--warn)}
+.status ul{margin:6px 0 0 18px;padding:0}
+.status li{margin:2px 0}
+.blk{border:1px solid var(--soft);border-radius:12px;padding:12px;background:var(--sub);margin-bottom:10px}
+.blk-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.blk-title{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.preview-col{position:sticky;top:20px}
+.pv-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--soft)}
+.pv-slug{font:12px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);word-break:break-all}
+.pv h3.pv-h1{margin:10px 0 6px;font-size:28px;line-height:1.18;font-weight:600;letter-spacing:-.025em}
+.pv-meta{font-size:13px;color:var(--muted);margin:0 0 16px}
+.pv-frame{aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;background:var(--bg);border:1px solid var(--soft);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;margin-bottom:18px}
+.pv-frame img{width:100%;height:100%;object-fit:cover;display:none}
+.pv-frame img.show{display:block}
+.pv-empty{color:var(--muted);font-size:13px;max-width:300px}
+.pv-body h4{margin:20px 0 8px;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.pv-body p{margin:0 0 12px;font-size:15px;line-height:1.65;color:#2c2c2e}
+.pv-body ul{margin:0 0 14px;padding-left:20px;line-height:1.65;color:#2c2c2e}
+.pv-body li{margin:4px 0}
+.handoff{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--sub);border:1px solid var(--soft);font-size:12px;color:var(--muted)}
+.handoff code{display:block;margin-top:4px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);word-break:break-all}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>LGMG Article Desk</h1>
+      <p>Offline editor for new blog and press drafts</p>
+    </div>
+    <div class="bar">
+      <label class="btn" for="draftFile" tabindex="0">Open draft</label>
+      <input id="draftFile" class="sr" type="file" accept=".json,application/json">
+      <button id="sampleBtn" class="btn" type="button">Load sample</button>
+      <button id="resetBtn" class="btn" type="button">Reset</button>
+      <button id="downloadBtn" class="btn pri" type="button">Download JSON draft</button>
+    </div>
+  </header>
+  <noscript><div class="status bad">Enable JavaScript in your browser to use this offline editor.</div></noscript>
+  <main class="grid">
+    <section class="stack" aria-label="Article editor">
+      <div id="status" class="status" role="status" aria-live="polite" tabindex="-1"></div>
+      <div class="card">
+        <h2>Article details</h2>
+        <div class="field">
+          <span class="lbl">Article type</span>
+          <div class="seg" role="group" aria-label="Article type">
+            <button id="typeBlog" type="button" aria-pressed="true">Blog post</button>
+            <button id="typePress" type="button" aria-pressed="false">Press release</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="title">Headline</label>
+          <input id="title" type="text" maxlength="200" placeholder="Enter a clear headline">
+        </div>
+        <div class="field">
+          <label class="lbl" for="slug">Page slug</label>
+          <div class="inline">
+            <input id="slug" type="text" maxlength="120" placeholder="new-article-slug">
+            <button id="syncSlug" class="btn sm" type="button">From headline</button>
+          </div>
+          <span class="hint">Lowercase letters, numbers, and single hyphens only</span>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label class="lbl" for="author">Author</label>
+            <input id="author" type="text" maxlength="120" placeholder="Writer name or LGMG North America">
+            <span class="hint">Use LGMG North America for press when needed</span>
+          </div>
+          <div class="field">
+            <label class="lbl" for="date">Publish date</label>
+            <input id="date" type="date">
+            <span class="hint">Saved as Month Day, Year</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Lead photo</h2>
+        <div class="field">
+          <label class="lbl" for="image">Image identifier</label>
+          <div class="inline">
+            <input id="image" type="text" maxlength="100" placeholder="new-article-photo">
+            <label class="btn sm" for="photoFile" tabindex="0">Pick local webp</label>
+            <input id="photoFile" class="sr" type="file" accept="image/webp,.webp" multiple>
+            <button id="clearPhoto" class="btn sm ghost" type="button">Clear</button>
+          </div>
+          <span class="hint">Base name only without -sm or .webp. Pick both files from public/images to check the pair.</span>
+        </div>
+        <div class="field">
+          <span id="photoBadge" class="pill">No photo file selected</span>
+        </div>
+        <label class="check" for="photoConfirm">
+          <input id="photoConfirm" type="checkbox">
+          <span>I inspected this photo and confirmed it matches the article and any model shown</span>
+        </label>
+      </div>
+      <div class="card">
+        <h2>Article body</h2>
+        <div id="blocks"></div>
+        <div class="inline">
+          <button id="addText" class="btn sm" type="button">Add paragraph</button>
+          <button id="addHeading" class="btn sm" type="button">Add heading</button>
+          <button id="addList" class="btn sm" type="button">Add list</button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">Plain text only. For a list, write one item per line.</p>
+      </div>
+    </section>
+    <aside class="preview-col" aria-label="Article preview">
+      <div class="card pv">
+        <div class="pv-top">
+          <span class="lbl">Live preview</span>
+          <span id="pvSlug" class="pv-slug">/page-slug/</span>
+        </div>
+        <span id="pvType" class="pill accent">Blog post</span>
+        <h3 id="pvTitle" class="pv-h1">Your headline appears here</h3>
+        <p id="pvMeta" class="pv-meta"></p>
+        <div class="pv-frame">
+          <img id="pvImg" alt="Lead photo preview">
+          <div id="pvEmpty" class="pv-empty">No photo selected yet. Pick a local webp file to inspect it before saving.</div>
+        </div>
+        <div id="pvBody" class="pv-body"></div>
+        <div class="handoff">
+          <div>Next step in terminal</div>
+          <code id="cmdCheck"></code>
+          <code id="cmdWrite"></code>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+<script>
+(() => {
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const IMG_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+  const EXT_RE = /\.(webp|png|jpe?g|gif|svg)$/i;
+  const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+  const ENT_RE = /&(?:#\d+|#x[0-9a-fA-F]+|lt|gt|quot|apos|amp);/i;
+  const MD_LINK = /!?\[[^\]]*\]\([^)]*\)/;
+  const MD_BOLD = /(\*\*|__)\S(?:[\s\S]*?\S)?\1/;
+  const MD_HEAD = /^#{1,6}\s/;
+  const PROTO_RE = /\b(?:javascript|vbscript):|\bdata:\s*text\/html/i;
+  const FENCE = "\x60\x60\x60";
+  const BAD_KEYS = new Set(["__proto__","constructor","prototype"]);
+  const PLACEHOLDERS = new Set(["placeholder","replace-me","your-image","your-image-id","image-id","todo","tbd","changeme","choose-image","sample-image","example-image","none","null","undefined"]);
+  const RESERVED = new Set(["index","api","images","documents","search","sitemap","404","500","not-found"]);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, txt) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt !== undefined) n.textContent = txt;
+    return n;
+  };
+  const todayIso = () => {
+    const d = new Date();
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+  };
+  const validCal = (y, m, d) => {
+    if (y < 1970 || y > 2100 || m < 0 || m > 11 || d < 1 || d > 31) return false;
+    const t = new Date(Date.UTC(y, m, d));
+    return t.getUTCFullYear() === y && t.getUTCMonth() === m && t.getUTCDate() === d;
+  };
+  const parseDate = (raw) => {
+    if (typeof raw !== "string") return null;
+    const s = raw.trim();
+    let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (m) {
+      const y = +m[1], mo = +m[2] - 1, d = +m[3];
+      return validCal(y, mo, d) ? { iso: s, formatted: MONTHS[mo] + " " + d + ", " + y } : null;
+    }
+    m = /^([A-Z][a-z]+) ([1-9]|[12][0-9]|3[01]), (\d{4})$/.exec(s);
+    if (m) {
+      const mo = MONTHS.indexOf(m[1]), d = +m[2], y = +m[3];
+      if (!validCal(y, mo, d)) return null;
+      const iso = [y, String(mo + 1).padStart(2, "0"), String(d).padStart(2, "0")].join("-");
+      return { iso, formatted: MONTHS[mo] + " " + d + ", " + y };
+    }
+    return null;
+  };
+  const slugify = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 120);
+  const checkPlain = (val, label, max, errs) => {
+    if (typeof val !== "string" || CTRL_RE.test(val) || /[\r\n]/.test(val)) {
+      errs.push(label + " must be a single line of plain text");
+      return "";
+    }
+    const t = val.trim();
+    if (!t) { errs.push(label + " is required"); return ""; }
+    if (t.length > max) errs.push(label + " must be at most " + max + " characters");
+    if (/[<>]/.test(t)) errs.push(label + " must not use HTML tags or angle brackets");
+    if (ENT_RE.test(t)) errs.push(label + " must not use HTML entities");
+    if (MD_LINK.test(t) || t.includes(FENCE) || MD_BOLD.test(t) || MD_HEAD.test(t)) errs.push(label + " must not use Markdown symbols");
+    if (PROTO_RE.test(t)) errs.push(label + " must not include script or data links");
+    return t;
+  };
+  const state = {
+    blog: true, slugManual: false, photoUrl: "", photoDims: "",
+    photoNote: "No photo file selected", photoTone: "",
+    showErrors: false, flash: "", flashTone: "ok",
+    blocks: [{ kind: "text", text: "" }],
+  };
+  const clearPhoto = (note, tone) => {
+    if (state.photoUrl) { URL.revokeObjectURL(state.photoUrl); state.photoUrl = ""; }
+    state.photoDims = "";
+    state.photoNote = note || "No photo file selected";
+    state.photoTone = tone || "";
+    $("photoConfirm").checked = false;
+  };
+  const updatePhotoBadge = () => {
+    const b = $("photoBadge");
+    b.className = "pill" + (state.photoTone ? " " + state.photoTone : "");
+    b.textContent = state.photoDims ? state.photoNote + " (" + state.photoDims + ")" : state.photoNote;
+  };
+  const setBlog = (isBlog) => {
+    state.blog = isBlog;
+    $("typeBlog").setAttribute("aria-pressed", String(isBlog));
+    $("typePress").setAttribute("aria-pressed", String(!isBlog));
+    state.flash = "";
+    renderPreview();
+    renderStatus();
+  };
+  const buildDraft = () => {
+    const errs = [];
+    const title = checkPlain($("title").value, "Headline", 200, errs);
+    const rawSlug = $("slug").value;
+    const slug = rawSlug.trim();
+    if (!slug) errs.push("Page slug is required");
+    else if (rawSlug !== slug || slug.length < 2 || slug.length > 120 || !SLUG_RE.test(slug)) errs.push("Page slug must use lowercase letters, numbers, and single hyphens");
+    else if (RESERVED.has(slug)) errs.push("Page slug uses a reserved site name");
+    const author = checkPlain($("author").value, "Author", 120, errs);
+    const parsedDate = parseDate($("date").value);
+    if (!parsedDate) errs.push("Publish date must be a valid calendar date");
+    const rawImg = $("image").value;
+    const image = rawImg.trim();
+    if (!image) errs.push("Image identifier is required");
+    else if (rawImg !== image || EXT_RE.test(image)) errs.push("Image identifier must not include spaces or a file extension");
+    else if (/-sm$/i.test(image)) errs.push("Use the base image identifier without -sm");
+    else if (image.length > 100 || !IMG_RE.test(image)) errs.push("Image identifier may use only letters, numbers, hyphens, and underscores");
+    else if (PLACEHOLDERS.has(image.toLowerCase())) errs.push("Image identifier looks like a placeholder name");
+    if (!$("photoConfirm").checked) errs.push("Confirm the photo matches the article before downloading");
+    const body = [];
+    let paras = 0;
+    if (!state.blocks.length) errs.push("Add at least one paragraph");
+    if (state.blocks.length > 200) errs.push("Article body has too many blocks");
+    state.blocks.forEach((b, i) => {
+      const n = "Block " + (i + 1);
+      if (b.kind === "heading") {
+        const text = checkPlain(b.text, n + " heading", 300, errs);
+        if (text) body.push({ kind: "heading", text });
+      } else if (b.kind === "text") {
+        const text = checkPlain(b.text, n + " paragraph", 5000, errs);
+        if (text) { body.push({ kind: "text", text }); paras++; }
+      } else if (b.kind === "list") {
+        const lines = b.text.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+        if (!lines.length) { errs.push(n + " list needs at least one item"); return; }
+        if (lines.length > 100) errs.push(n + " list has too many items");
+        const items = lines.map((line, j) => checkPlain(line, n + " item " + (j + 1), 1000, errs)).filter(Boolean);
+        if (items.length === lines.length) body.push({ kind: "list", items });
+      }
+    });
+    if (state.blocks.length && paras === 0) errs.push("Include at least one paragraph in the body");
+    return { ok: errs.length === 0, errs, draft: { slug, title, author, date: parsedDate ? parsedDate.formatted : "", blog: state.blog, image, body } };
+  };
+  const renderStatus = () => {
+    updatePhotoBadge();
+    const box = $("status");
+    const res = buildDraft();
+    if (state.flash) {
+      box.className = "status " + state.flashTone;
+      box.replaceChildren(el("div", "", state.flash));
+      return;
+    }
+    if (res.ok) {
+      box.className = "status ok";
+      box.replaceChildren(el("div", "", "Draft looks ready to download. Run the import command to verify files and routes."));
+      return;
+    }
+    if (!state.showErrors) {
+      box.className = "status";
+      const msg = res.errs.length === 1 ? "1 item left before download" : res.errs.length + " items left before download";
+      box.replaceChildren(el("div", "", msg));
+      return;
+    }
+    box.className = "status bad";
+    const ul = el("ul");
+    res.errs.forEach((e) => ul.appendChild(el("li", "", e)));
+    box.replaceChildren(el("strong", "", "Fix these items before downloading"), ul);
+  };
+  const renderPreview = () => {
+    const slug = $("slug").value.trim() || "page-slug";
+    const title = $("title").value.trim();
+    const author = $("author").value.trim() || "Author name";
+    const d = parseDate($("date").value);
+    const imgId = $("image").value.trim();
+    $("pvSlug").textContent = "/" + slug + "/";
+    $("pvType").textContent = state.blog ? "Blog post" : "Press release";
+    $("pvTitle").textContent = title || "Your headline appears here";
+    $("pvMeta").textContent = (d ? d.formatted : "Publish date") + " - " + author;
+    const img = $("pvImg");
+    const empty = $("pvEmpty");
+    if (state.photoUrl) {
+      if (img.getAttribute("src") !== state.photoUrl) img.src = state.photoUrl;
+      img.classList.add("show");
+      empty.style.display = "none";
+    } else {
+      img.removeAttribute("src");
+      img.classList.remove("show");
+      empty.style.display = "block";
+      empty.textContent = imgId ? "Preview stays blank until you pick " + imgId + ".webp from public/images." : "No photo selected yet. Pick a local webp file to inspect it before saving.";
+    }
+    const body = $("pvBody");
+    const nodes = [];
+    state.blocks.forEach((b) => {
+      if (b.kind === "heading" && b.text.trim()) nodes.push(el("h4", "", b.text.trim()));
+      else if (b.kind === "text" && b.text.trim()) nodes.push(el("p", "", b.text.trim()));
+      else if (b.kind === "list") {
+        const items = b.text.split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+        if (items.length) {
+          const ul = el("ul");
+          items.forEach((it) => ul.appendChild(el("li", "", it)));
+          nodes.push(ul);
+        }
+      }
+    });
+    if (!nodes.length) nodes.push(el("p", "hint", "Your article preview appears here as you type."));
+    body.replaceChildren(...nodes);
+    const file = (slug === "page-slug" ? "your-draft" : slug) + ".json";
+    $("cmdCheck").textContent = "node scripts/import-article.mjs " + file;
+    $("cmdWrite").textContent = "node scripts/import-article.mjs " + file + " --write";
+  };
+  const renderBlocks = () => {
+    const host = $("blocks");
+    const cards = state.blocks.map((b, i) => {
+      const card = el("div", "blk");
+      const head = el("div", "blk-head");
+      const label = b.kind === "heading" ? "Heading" : b.kind === "list" ? "List" : "Paragraph";
+      head.appendChild(el("span", "blk-title", label + " " + (i + 1)));
+      const ctrls = el("div", "inline");
+      const up = el("button", "btn sm ghost", "Up");
+      up.type = "button"; up.disabled = i === 0;
+      up.addEventListener("click", () => { [state.blocks[i - 1], state.blocks[i]] = [state.blocks[i], state.blocks[i - 1]]; renderBlocks(); renderPreview(); renderStatus(); });
+      const dn = el("button", "btn sm ghost", "Down");
+      dn.type = "button"; dn.disabled = i === state.blocks.length - 1;
+      dn.addEventListener("click", () => { [state.blocks[i + 1], state.blocks[i]] = [state.blocks[i], state.blocks[i + 1]]; renderBlocks(); renderPreview(); renderStatus(); });
+      const rm = el("button", "btn sm ghost danger", "Remove");
+      rm.type = "button"; rm.disabled = state.blocks.length === 1;
+      rm.addEventListener("click", () => { state.blocks.splice(i, 1); state.flash = ""; renderBlocks(); renderPreview(); renderStatus(); });
+      ctrls.append(up, dn, rm);
+      head.appendChild(ctrls);
+      const input = b.kind === "heading" ? el("input") : el("textarea");
+      if (b.kind === "heading") { input.type = "text"; input.maxLength = 300; input.placeholder = "Write a section heading"; }
+      else if (b.kind === "list") input.placeholder = "Enter one list item per line";
+      else input.placeholder = "Write one plain paragraph";
+      input.setAttribute("aria-label", label + " " + (i + 1));
+      input.value = b.text;
+      input.addEventListener("input", () => { b.text = input.value; state.flash = ""; renderPreview(); renderStatus(); });
+      card.append(head, input);
+      return card;
+    });
+    host.replaceChildren(...cards);
+  };
+  const addBlock = (kind) => {
+    state.blocks.push({ kind, text: "" });
+    state.flash = "";
+    renderBlocks(); renderPreview(); renderStatus();
+    const fields = $("blocks").querySelectorAll("input,textarea");
+    if (fields.length) fields[fields.length - 1].focus();
+  };
+  const resetForm = (flash) => {
+    state.slugManual = false; state.showErrors = false;
+    state.flash = flash || ""; state.flashTone = "ok";
+    $("title").value = ""; $("slug").value = ""; $("author").value = "";
+    $("date").value = todayIso(); $("image").value = "";
+    state.blocks = [{ kind: "text", text: "" }];
+    clearPhoto(); setBlog(true); state.flash = flash || "";
+    renderBlocks(); renderPreview(); renderStatus();
+  };
+  $("pvImg").addEventListener("load", () => {
+    state.photoDims = $("pvImg").naturalWidth + " by " + $("pvImg").naturalHeight + " px";
+    updatePhotoBadge();
+  });
+  $("pvImg").addEventListener("error", () => {
+    if (!state.photoUrl) return;
+    clearPhoto("Could not read this webp file", "bad");
+    renderPreview(); renderStatus();
+  });
+  $("typeBlog").addEventListener("click", () => setBlog(true));
+  $("typePress").addEventListener("click", () => setBlog(false));
+  $("title").addEventListener("input", () => {
+    if (!state.slugManual) $("slug").value = slugify($("title").value);
+    state.flash = ""; renderPreview(); renderStatus();
+  });
+  $("slug").addEventListener("input", () => { state.slugManual = true; state.flash = ""; renderPreview(); renderStatus(); });
+  $("syncSlug").addEventListener("click", () => { state.slugManual = false; $("slug").value = slugify($("title").value); state.flash = ""; renderPreview(); renderStatus(); });
+  $("author").addEventListener("input", () => { state.flash = ""; renderPreview(); renderStatus(); });
+  $("date").addEventListener("input", () => { state.flash = ""; renderPreview(); renderStatus(); });
+  $("image").addEventListener("input", () => {
+    const v = $("image").value.trim();
+    state.flash = "";
+    clearPhoto(v ? "Typed manually. Pick the webp file to inspect it" : "No photo file selected", v ? "warn" : "");
+    renderPreview(); renderStatus();
+  });
+  $("photoConfirm").addEventListener("change", () => { state.flash = ""; renderStatus(); });
+  $("clearPhoto").addEventListener("click", () => { $("image").value = ""; state.flash = ""; clearPhoto(); renderPreview(); renderStatus(); });
+  $("photoFile").addEventListener("change", (e) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (!files.length) return;
+    state.flash = "";
+    if (files.some((f) => !/\.webp$/i.test(f.name))) {
+      clearPhoto("Choose webp files only", "bad"); renderPreview(); renderStatus(); return;
+    }
+    const items = files.map((f) => ({ file: f, base: f.name.replace(/(-sm)?\.webp$/i, ""), small: /-sm\.webp$/i.test(f.name) }));
+    const bases = new Set(items.map((x) => x.base.toLowerCase()));
+    if (bases.size > 1) { clearPhoto("Selected files do not share one base name", "bad"); renderPreview(); renderStatus(); return; }
+    if (new Set(items.map((x) => x.base)).size > 1) { clearPhoto("Selected file names must match in letter case", "bad"); renderPreview(); renderStatus(); return; }
+    const base = items[0].base;
+    if (!IMG_RE.test(base) || PLACEHOLDERS.has(base.toLowerCase())) {
+      clearPhoto("Rename this file using a real base identifier without spaces", "bad"); renderPreview(); renderStatus(); return;
+    }
+    const full = items.find((x) => !x.small);
+    const small = items.find((x) => x.small);
+    $("image").value = base;
+    if (full && small) clearPhoto("Full and small webp files paired", "ok");
+    else if (full) clearPhoto("Full photo loaded. Confirm the -sm file exists too", "");
+    else clearPhoto("Small photo loaded. Confirm the full file exists too", "warn");
+    state.photoUrl = URL.createObjectURL((full || small).file);
+    renderPreview(); renderStatus();
+  });
+  $("draftFile").addEventListener("change", async (e) => {
+    const file = (e.target.files || [])[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > 512 * 1024) { state.flash = "Draft file is larger than 512 KB"; state.flashTone = "bad"; renderStatus(); return; }
+    let data, bad = false;
+    try {
+      const text = (await file.text()).replace(/^\uFEFF/, "");
+      data = JSON.parse(text, (k, v) => { if (BAD_KEYS.has(k)) bad = true; return v; });
+    } catch { state.flash = "Could not read that JSON file"; state.flashTone = "bad"; renderStatus(); return; }
+    if (bad || !data || typeof data !== "object" || Array.isArray(data)) {
+      state.flash = "Draft file must contain a single JSON object"; state.flashTone = "bad"; renderStatus(); return;
+    }
+    $("title").value = typeof data.title === "string" ? data.title : "";
+    $("slug").value = typeof data.slug === "string" ? data.slug : "";
+    state.slugManual = Boolean($("slug").value);
+    $("author").value = typeof data.author === "string" ? data.author : "";
+    const pd = parseDate(data.date);
+    $("date").value = pd ? pd.iso : todayIso();
+    $("image").value = typeof data.image === "string" ? data.image : "";
+    const blocks = [];
+    if (Array.isArray(data.body)) {
+      for (const b of data.body) {
+        if (!b || typeof b !== "object") continue;
+        if ((b.kind === "heading" || b.kind === "text") && typeof b.text === "string") blocks.push({ kind: b.kind, text: b.text });
+        else if (b.kind === "list" && Array.isArray(b.items)) blocks.push({ kind: "list", text: b.items.filter((x) => typeof x === "string").join("\n") });
+        else if ((b.kind === "item" || b.kind === "bullet") && typeof b.text === "string") {
+          const prev = blocks[blocks.length - 1];
+          if (prev && prev.kind === "list") prev.text += "\n" + b.text;
+          else blocks.push({ kind: "list", text: b.text });
+        }
+      }
+    }
+    state.blocks = blocks.length ? blocks : [{ kind: "text", text: "" }];
+    state.showErrors = false;
+    clearPhoto($("image").value.trim() ? "Draft loaded. Pick the matching webp file to inspect it" : "No photo file selected", $("image").value.trim() ? "warn" : "");
+    setBlog(typeof data.blog === "boolean" ? data.blog : true);
+    state.flash = "Draft loaded. Review the fields and confirm the photo before saving."; state.flashTone = "ok";
+    renderBlocks(); renderPreview(); renderStatus();
+  });
+  $("sampleBtn").addEventListener("click", () => {
+    setBlog(true);
+    state.slugManual = false; state.showErrors = false;
+    $("title").value = "Daily Inspection Habits That Protect Fleet Uptime";
+    $("slug").value = slugify($("title").value);
+    $("author").value = "LGMG North America";
+    $("date").value = todayIso();
+    $("image").value = "";
+    state.blocks = [
+      { kind: "text", text: "Consistent walk-around checks help rental teams spot wear early and keep machines ready for the next delivery." },
+      { kind: "heading", text: "Key checks before each shift" },
+      { kind: "list", text: "Check battery charge and cable connections\nInspect tires, guardrails, and safety decals\nVerify controls respond smoothly before lifting" },
+    ];
+    clearPhoto("Sample leaves photo blank. Pick your real webp file", "warn");
+    state.flash = "Sample text loaded. Replace it with your article and select a matching photo."; state.flashTone = "warn";
+    renderBlocks(); renderPreview(); renderStatus();
+  });
+  $("resetBtn").addEventListener("click", () => resetForm("Form cleared"));
+  $("addText").addEventListener("click", () => addBlock("text"));
+  $("addHeading").addEventListener("click", () => addBlock("heading"));
+  $("addList").addEventListener("click", () => addBlock("list"));
+  $("downloadBtn").addEventListener("click", () => {
+    const res = buildDraft();
+    state.showErrors = true; state.flash = "";
+    if (!res.ok) { renderStatus(); $("status").focus(); return; }
+    const blob = new Blob([JSON.stringify(res.draft, null, 2) + "\n"], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = res.draft.slug + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    state.flash = "Downloaded " + res.draft.slug + ".json. Run node scripts/import-article.mjs " + res.draft.slug + ".json to verify.";
+    state.flashTone = "ok";
+    renderStatus();
+  });
+  resetForm("");
+})();
+</script>
+</body>
+</html>

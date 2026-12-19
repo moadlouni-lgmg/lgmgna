@@ -14,6 +14,19 @@ switch (process.argv[2]) {
   case "staging": {
     env.SITE_TARGET = "staging";
     run("opennextjs-cloudflare", "build", "--config", "wrangler.staging.jsonc");
+    // Next embeds absolute build-machine directories in generated runtime config.
+    // These roots are informational on Workers. Do not ship a developer's path.
+    const root = JSON.stringify(process.cwd());
+    for (const file of [
+      ".open-next/middleware/handler.mjs",
+      ".open-next/server-functions/default/index.mjs",
+      ".open-next/server-functions/default/handler.mjs",
+      ".open-next/server-functions/default/.next/required-server-files.json",
+    ]) {
+      const source = readFileSync(file, "utf8");
+      if (source.includes(root))
+        writeFileSync(file, source.replaceAll(root, '"/app"'));
+    }
     const assets = ".open-next/assets";
     const pdf = readFileSync(assets + "/documents/brochure.pdf");
     const hash = createHash("sha256").update(pdf).digest("hex");

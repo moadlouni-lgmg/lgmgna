@@ -1,8 +1,17 @@
-import { directory, models, families, resolveSlug } from "@/components/data";
+import type { Metadata } from "next";
+import { directory, models, families } from "@/components/data";
+import {
+  preferredSlug,
+  routeJsonLd,
+  routeMetadata,
+  serializeJsonLd,
+} from "@/components/metadata";
 import { Listing, Product } from "@/components/Products";
 import { PageContent } from "@/components/Pages";
 import sitemap from "@/content/sitemap.json";
+
 export const dynamicParams = false;
+
 export function generateStaticParams() {
   const paths = new Set([
     ...sitemap,
@@ -12,22 +21,34 @@ export function generateStaticParams() {
   ]);
   return [...paths].filter(Boolean).map((s) => ({ path: s.split("/") }));
 }
+
 type Props = { params: Promise<{ path: string[] }> };
-export async function generateMetadata({ params }: Props) {
-  const slug = resolveSlug((await params).path.join("/"));
-  const entry = directory.find((e) => e.slug === slug);
-  return {
-    title: entry?.title || "LGMG",
-    description:
-      families.find((f) => f.slug === slug)?.description ||
-      entry?.title + " | LGMG North America",
-  };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return routeMetadata((await params).path.join("/"));
 }
+
 export default async function Route({ params }: Props) {
-  const slug = resolveSlug((await params).path.join("/"));
-  const m = models.find((m) => m.slug === slug);
-  if (m) return <Product m={m} />;
-  const family = families.find((f) => f.slug === slug);
-  if (family || slug === "products") return <Listing family={family} />;
-  return <PageContent slug={slug} />;
+  const raw = (await params).path.join("/");
+  const slug = preferredSlug(raw);
+  const m = models.find((item) => item.slug === slug);
+  const family = families.find((item) => item.slug === slug);
+  const content = m ? (
+    <Product m={m} />
+  ) : family || slug === "products" ? (
+    <Listing family={family} />
+  ) : (
+    <PageContent slug={slug} />
+  );
+  const jsonLd = routeJsonLd(raw);
+  if (!jsonLd) return content;
+  return (
+    <>
+      {content}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+    </>
+  );
 }

@@ -10,7 +10,7 @@ Use fictional details only. Staging is public. It asks search engines to skip th
 | GitHub Pages | The browser validates entries and shows a confirmation | None |
 | Cloudflare on localhost | A Next.js route checks the request and writes a test record | Local Wrangler D1 database and local R2 brochure |
 
-No build contacts customers, providers or production systems. Use Node.js 24, run `npm ci` and `npm run context`, and build one target at a time. Browser tests use headless Chromium. Install it with `npx playwright install chromium` or set `BROWSER_PATH` to a compatible executable.
+Forms never contact customers, providers or production systems. Explicit links on staging can open real websites, phone or mail apps. Never send test information to those destinations. Use Node.js 24, run `npm ci` and `npm run context`, and build one target at a time. Browser tests use headless Chromium. Install it with `npx playwright install chromium` or set `BROWSER_PATH` to a compatible executable.
 
 ## Cloudflare staging
 
@@ -73,7 +73,9 @@ Open [the local Cloudflare build](http://127.0.0.1:8787/). Pick a model, request
 
 The project uses OpenNext and Wrangler. Setup creates a table and loads the original brochure into local emulated R2. No Cloudflare sign-in or live resources are needed. The local `wrangler.jsonc` uses a local database placeholder, has no public routes and disables preview URLs. The server only accepts local test submissions. Never deploy this local configuration.
 
-In local review mode only, the manuals and service bulletin pages also display a separate manufacturer reference directory with plain external links to `lgmglifts.com` (omitted from GitHub Pages and Cloudflare staging). Those links pass no model, serial number or query and do not claim North American coverage.
+The local Worker and staging include the five official manual searches and the manufacturer bulletin search. These links pass no model or serial. The North American edition must be verified independently. GitHub Pages remains self-contained.
+
+Staging also includes explicit links for public support channels, the official survey, social profiles, video and directions. Only published destinations belong in `content/public-links.json`. Do not put routing lists or provider credentials in this file. See the [launch review](docs/launch-review.md) for the remaining operational checks.
 
 ## Service bulletin lookup
 
@@ -86,9 +88,13 @@ For an approved live service, run `createBulletinLookup` from `components/bullet
 ## Edit content
 
 - Equipment and FAQs come from `content/models.json` and `content/families.json`. Keep the published model names, ratings and qualifiers.
-- Stories and other page copy live in `content/articles.json` and `content/pages.json`. The build generates the search index. The original 109 routes remain in `content/sitemap.json`.
+- Stories and other page copy live in `content/articles.json` and `content/pages.json`. The build generates the search index. The 110 source paths are in `content/sitemap.json`.
 - Serve approved documents from `public/documents/`. Link them with site-relative paths in `content/resources.json` or model records. Record the original source and verified file hash in `docs/documents.json`. The local target serves the large brochure through a Next.js route. Staging streams it from static assets.
 - Store compressed images in `public/images/` and source references in `docs/images.json`. Font licenses live in `public/fonts/`.
 - Edit form fields and fictional examples in `components/workflows.ts`. Update shared validation, tests and the review checklist together.
 
 The GitHub Actions workflow publishes the static export on pushes to main or manual dispatch. No target changes the live site or DNS when built locally. Keep credentials, private configuration, customer records and generated outputs out of Git.
+
+## Editorial and launch review
+
+Use the [offline article editor and importer](docs/publishing.md) to prepare a post for review. The editor stays outside the web build. On staging, each page includes a canonical preview URL, social preview metadata and structured data. The staging sitemap combines aliases and excludes the five extra form demos. Indexing remains disabled. See [launch review](docs/launch-review.md) for the remaining release checks.

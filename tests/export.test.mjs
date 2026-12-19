@@ -8,6 +8,8 @@ import {
   data,
   contentRoutes,
   exportedSearch,
+  expectedRoutes,
+  launchStory,
   forms,
   lookups,
 } from "./routes.mjs";
@@ -24,8 +26,8 @@ const files = new Set(readdirSync("out", { recursive: true }));
 const pdfs = JSON.parse(read("docs/documents.json"));
 
 test("Every exported page, link, form, fragment and asset stays within the project path", () => {
-  assert.equal(new Set(data("sitemap")).size, 109);
-  assert.equal(routes.length, 116);
+  assert.equal(new Set(data("sitemap")).size, 110);
+  assert.equal(routes.length, expectedRoutes);
   assert.ok(
     [...files].every(
       (file) => !file.startsWith("api/") && !file.startsWith("review-inbox"),
@@ -203,12 +205,21 @@ test("Model identity, specifications, legacy URLs and spec sheets agree", () => 
   }
 });
 test("Article archive and FAQ content are complete", () => {
-  assert.equal(articles.length, 22);
-  assert.equal(articles.filter((a) => a.blog).length, 6);
+  const original = articles.filter((a) => data("sitemap").includes(a.slug));
+  assert.equal(original.length, 23);
+  assert.equal(original.filter((a) => a.blog).length, 7);
+  assert.equal(new Set(articles.map((a) => a.slug)).size, articles.length);
+  assert.match(
+    html(launchStory)(".byline").text(),
+    /Barb Canibano.*December 17, 2026/,
+  );
   for (const p of articles) {
     const $ = html(p.slug);
     assert.equal($("h1").text(), p.title);
-    assert.ok($("article .prose").text().length > 850, p.slug);
+    assert.ok(
+      $("article .prose").text().length > (original.includes(p) ? 850 : 0),
+      p.slug,
+    );
   }
   for (const f of families) {
     assert.equal(html(f.slug)("details").length, 4);

@@ -356,12 +356,30 @@ try {
       await p.locator(".share-link input").inputValue(),
       url + "brochure/",
     );
+    if (staging) {
+      await visit("manuals-parts-bulletins");
+      assert.equal(await p.locator(".local-directory a").count(), 5);
+      await visit("Sales-Inquiry");
+      assert.equal(await p.locator("#source").count(), 1);
+      assert.match(
+        await p.locator(".sales-disclosure").textContent(),
+        /opt out/,
+      );
+      assert.equal(
+        await p.locator(".official-service a").getAttribute("href"),
+        "https://www.lgmgna.com/contact",
+      );
+    }
     await visit("press");
     const archive = p.locator(".story-search input");
     await archive.fill("no such article");
     await btn("Show all articles").click();
     await archive.fill("H1256");
-    assert.equal(await p.locator(".stories a").count(), 2);
+    const matches = data("articles").filter(
+      (a) => !a.blog && /H1256/i.test([a.title, a.author, a.date].join(" ")),
+    );
+    assert.ok(matches.length >= 2);
+    assert.equal(await p.locator(".stories a").count(), matches.length);
     await p.locator(".stories a").last().click();
     await btn("Show link to share").click();
     assert.equal(await p.locator(".share-link input").inputValue(), p.url());

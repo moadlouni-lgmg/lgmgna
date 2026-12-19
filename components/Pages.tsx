@@ -1,6 +1,11 @@
 import { notFound } from "next/navigation";
 import { articles, pages, links, models, directory } from "./data";
-import { page, photo, resource, localReview } from "./paths";
+import {
+  OfficialService,
+  OfficialLink,
+  ClaimInstructions,
+} from "./OfficialLinks";
+import { page, photo, resource, staging, localReview } from "./paths";
 import { Icon } from "./icons";
 import {
   Body,
@@ -57,7 +62,7 @@ function ManufacturerDirectory({
   return (
     <section className="local-directory" aria-labelledby={id}>
       <div className="local-kicker">
-        Local review only · External manufacturer site
+        {localReview ? "Local review only · " : ""}External manufacturer site
       </div>
       <h2 id={id}>{heading}</h2>
       <p>{note}</p>
@@ -110,7 +115,13 @@ function ContactDetails() {
         <br />
         The Colony, TX 75056, USA
         <br />
-        833-288-5464
+        {staging ? (
+          <OfficialLink className="real-contact" to="phone">
+            833-288-5464
+          </OfficialLink>
+        ) : (
+          "833-288-5464"
+        )}
       </p>
       <a className="text-link" href={page("survey")}>
         Take the customer survey <Icon />
@@ -129,6 +140,9 @@ function ContactDetails() {
   );
 }
 function Article({ post }: { post: (typeof articles)[number] }) {
+  const yearInReview =
+    post.slug ===
+    "lgmg-na-2026-year-in-review-new-machines-national-awards-and-stronger-support";
   const category = post.blog ? "Blog" : "News & press";
   return (
     <>
@@ -143,11 +157,27 @@ function Article({ post }: { post: (typeof articles)[number] }) {
           {post.date}
         </p>
         <img
-          className="article-photo"
+          className={
+            yearInReview ? "article-photo year-review" : "article-photo"
+          }
           src={photo(post.image)}
-          alt={post.title}
+          alt={
+            yearInReview
+              ? "2026 by the numbers. The following article lists the year’s milestones."
+              : post.title
+          }
         />
         <Body blocks={post.body} />
+        {staging && yearInReview && (
+          <div className="external-videos">
+            <OfficialLink to="reviewVideo1" className="text-link">
+              2026 trade show highlights
+            </OfficialLink>
+            <OfficialLink to="reviewVideo2" className="text-link">
+              Eldora Speedway highlights
+            </OfficialLink>
+          </div>
+        )}
         <div className="actions">
           <ShareLink />
         </div>
@@ -235,7 +265,13 @@ function About({ slug, title }: { slug: keyof typeof pages; title: string }) {
                 Request Service
                 <Icon />
               </a>
-              <span>704-396-6262</span>
+              {staging ? (
+                <OfficialLink className="real-contact" to="centerPhone">
+                  704-396-6262
+                </OfficialLink>
+              ) : (
+                <span>704-396-6262</span>
+              )}
             </div>
           ) : (
             <a className="btn" href={page("products")}>
@@ -258,7 +294,13 @@ function About({ slug, title }: { slug: keyof typeof pages; title: string }) {
                 Gastonia, NC 28052
               </p>
               <p className="note">
-                Live directions are unavailable in the demo.
+                {staging ? (
+                  <OfficialLink className="text-link" to="map">
+                    Get directions
+                  </OfficialLink>
+                ) : (
+                  "Live directions are unavailable in the demo."
+                )}
               </p>
               <a
                 className="text-link"
@@ -353,6 +395,8 @@ export function PageContent({ slug }: { slug: string }) {
               : []
           }
         >
+          {staging && <OfficialService slug={slug} />}
+          {staging && slug === "warranty-claim" && <ClaimInstructions />}
           {slug === "contact" && <ContactDetails />}
           {slug === "brochure-email" && (
             <LinkList
@@ -395,9 +439,11 @@ export function PageContent({ slug }: { slug: string }) {
           <div>
             <div className="kicker">Parts &amp; Service</div>
             <h1>Service bulletins</h1>
-            <p>Enter a sample serial number to find and download its bulletins.</p>
+            <p>
+              Enter a sample serial number to find and download its bulletins.
+            </p>
             <Bulletins />
-            {localReview && (
+            {(localReview || staging) && (
               <ManufacturerDirectory
                 id="manufacturer-bulletins"
                 heading="Manufacturer service bulletin search"
@@ -489,6 +535,19 @@ export function PageContent({ slug }: { slug: string }) {
         </Intro>
         <section className="shell block">
           <Title>Job descriptions</Title>
+          {staging && (
+            <p>
+              Check current openings on the{" "}
+              <OfficialLink to="careers" className="real-contact">
+                careers page
+              </OfficialLink>
+              . To apply, email your resume to{" "}
+              <OfficialLink to="careersEmail" className="real-contact">
+                hr@lgmgna.com
+              </OfficialLink>
+              .
+            </p>
+          )}
           <LinkList
             items={links.jobs.map((j) => ({
               label: j.role + " · " + j.location,
@@ -541,10 +600,22 @@ export function PageContent({ slug }: { slug: string }) {
         {crumbs}
         <Intro
           title={title}
-          description="Explore the sample document search or look up a fictional serial number."
+          description={
+            staging
+              ? "Open LGMG’s manufacturer searches for manuals and parts, or try a sample lookup."
+              : "Explore the sample document search or look up a fictional serial number."
+          }
         />
         <section className="shell block resources">
           <div>
+            {(localReview || staging) && (
+              <ManufacturerDirectory
+                id="manufacturer-manuals"
+                heading="Manufacturer manual directory"
+                note="These links open LGMG’s global catalog in a new tab. Select your model there and check the regional edition before use."
+                items={manufacturerManualLinks}
+              />
+            )}
             <Manuals
               types={links.manuals}
               models={models.map(({ slug, code, pdf }) => ({
@@ -553,14 +624,6 @@ export function PageContent({ slug }: { slug: string }) {
                 pdf,
               }))}
             />
-            {localReview && (
-              <ManufacturerDirectory
-                id="manufacturer-manuals"
-                heading="Manufacturer manual directory"
-                note="These links open LGMG’s global catalog in a new tab. Select your model there and check the regional edition before use."
-                items={manufacturerManualLinks}
-              />
-            )}
           </div>
           <aside>
             <h3>Service bulletins</h3>
@@ -596,6 +659,7 @@ export function PageContent({ slug }: { slug: string }) {
           <LinkList items={warranty ? links.warranty : links.inspection} />
           <aside>
             <h3>{warranty ? "Warranty questions" : "Need help?"}</h3>
+            {warranty && staging && <ClaimInstructions />}
             <p>
               These documents are reference copies. Use fictional details in the
               demo.

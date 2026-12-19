@@ -391,6 +391,7 @@
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: 8px 16px;
   padding: 11px 0;
+  border-bottom: 0;
 }
 .quote-preview dl > div + div {
   border-top: 1px solid #e3e7ea;
@@ -400,6 +401,9 @@
 }
 .quote-preview dd {
   color: var(--ink);
+  max-width: none;
+  text-align: left;
+  font-weight: 650;
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;

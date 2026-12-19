@@ -262,6 +262,12 @@ try {
       );
       if (slug === "Sales-Inquiry" && staging) {
         const preview = p.locator(".quote-preview");
+        const message = preview.locator("dd").last();
+        assert.equal(
+          await message.evaluate((el) => getComputedStyle(el).maxWidth),
+          "none",
+          "The quote message needs the full column width",
+        );
         assert.deepEqual(await preview.locator("dt").allTextContents(), [
           "Name",
           "Email",
